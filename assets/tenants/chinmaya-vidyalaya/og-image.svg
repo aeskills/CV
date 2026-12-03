@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="cvOgBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5f7"/>
+      <stop offset="50%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="cvOgTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eb1000"/>
+      <stop offset="50%" stop-color="#7b2ff7"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="cvCrest" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#eb1000"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#cvOgBg)"/>
+  <rect width="1200" height="12" fill="url(#cvOgTop)"/>
+  <rect x="88" y="108" width="278" height="44" rx="22" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+  <text x="227" y="136" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="800" fill="#5448ff" letter-spacing="1.2">UNDER CONSTRUCTION</text>
+  <text x="88" y="242" font-family="Inter, system-ui, sans-serif" font-size="60" font-weight="900" fill="#0f172a">Chinmaya Vidyalaya</text>
+  <text x="88" y="318" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="900" fill="#eb1000">X</text>
+  <text x="144" y="318" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="900" fill="#1e1b4b">Adobe Express</text>
+  <text x="88" y="386" font-family="Inter, system-ui, sans-serif" font-size="48" font-weight="800" fill="#4336e6">for Education</text>
+  <text x="88" y="468" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="500" fill="#334155">Official creative learning portal launching soon.</text>
+  <rect x="890" y="195" width="220" height="220" rx="48" fill="url(#cvCrest)"/>
+  <path d="M1000 238 C1014 256, 1020 272, 1014 288 C1010 296, 1004 300, 1000 300 C996 300, 990 296, 986 288 C980 272, 986 256, 1000 238 Z" fill="#fde68a"/>
+  <path d="M954 310 Q1000 340 1046 310 Q1032 342 1000 344 Q968 342 954 310 Z" fill="#f59e0b"/>
+  <path d="M950 350 Q975 338 1000 350 Q1025 338 1050 350 L1050 362 Q1025 352 1000 364 Q975 352 950 362 Z" fill="#ffffff"/>
+</svg>

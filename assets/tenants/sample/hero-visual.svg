@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <linearGradient id="hubGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ff2d55"/>
+      <stop offset="48%" stop-color="#c026d3"/>
+      <stop offset="100%" stop-color="#5448ff"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eb1000" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#9333ea" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.3"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Concentric rings matching reference hero geometry -->
+  <circle cx="210" cy="210" r="186" fill="none" stroke="url(#ringGrad)" stroke-width="3"/>
+  <circle cx="210" cy="210" r="144" fill="none" stroke="#9333ea" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="6 8"/>
+  <circle cx="210" cy="210" r="106" fill="url(#hubGrad)" opacity="0.12"/>
+
+  <!-- Central creative prism emblem -->
+  <path d="M210 72 L316 134 L316 258 L210 320 L104 258 L104 134 Z" fill="url(#hubGrad)" opacity="0.94"/>
+  <path d="M210 72 L316 134 L210 196 L104 134 Z" fill="#ffffff" fill-opacity="0.14"/>
+  <path d="M210 196 L316 134 L316 258 L210 320 Z" fill="#0f172a" fill-opacity="0.14"/>
+
+  <!-- Glowing center spark & network nodes -->
+  <line x1="152" y1="168" x2="262" y2="218" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.7"/>
+  <line x1="210" y1="142" x2="176" y2="246" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.65"/>
+  <circle cx="152" cy="168" r="6" fill="#fde047" stroke="#ffffff" stroke-width="2.5"/>
+  <circle cx="262" cy="218" r="6" fill="#fde047" stroke="#ffffff" stroke-width="2.5"/>
+  <circle cx="210" cy="196" r="24" fill="#ffffff" fill-opacity="0.2"/>
+  <path d="M210 176 L215.5 190.5 L230 196 L215.5 201.5 L210 216 L204.5 201.5 L190 196 L204.5 190.5 Z" fill="#ffffff"/>
+
+  <!-- Floating frosted pill card top-left -->
+  <g filter="url(#cardShadow)">
+    <rect x="20" y="96" width="154" height="54" rx="14" fill="#ffffff" fill-opacity="0.96" stroke="#e2e8f0" stroke-width="1.2"/>
+    <circle cx="44" cy="123" r="12" fill="#fff1f2"/>
+    <path d="M44 116 L46.2 121.2 L51.5 123 L46.2 124.8 L44 130 L41.8 124.8 L36.5 123 L41.8 121.2 Z" fill="#eb1000"/>
+    <text x="64" y="119" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0f172a">Students</text>
+    <text x="64" y="135" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#5448ff">CREATE &amp; SHARE</text>
+  </g>
+
+  <!-- Floating frosted pill card bottom-right -->
+  <g filter="url(#cardShadow)">
+    <rect x="242" y="256" width="158" height="54" rx="14" fill="#ffffff" fill-opacity="0.96" stroke="#e2e8f0" stroke-width="1.2"/>
+    <circle cx="266" cy="283" r="12" fill="#e0e7ff"/>
+    <rect x="259" y="277" width="14" height="10" rx="2" fill="none" stroke="#5448ff" stroke-width="2"/>
+    <line x1="266" y1="287" x2="266" y2="291" stroke="#5448ff" stroke-width="2"/>
+    <text x="286" y="279" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0f172a">Educators</text>
+    <text x="286" y="295" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#eb1000">TEACH &amp; CERTIFY</text>
+  </g>
+
+  <!-- Decorative compass & stars -->
+  <circle cx="96" cy="312" r="14" fill="#ffffff" fill-opacity="0.7" stroke="#c4b5fd" stroke-width="1.5"/>
+  <path d="M96 302 L99 312 L96 322 L93 312 Z" fill="#7b2ff7" fill-opacity="0.75"/>
+  <path d="M342 98 L345 106 L353 109 L345 112 L342 120 L339 112 L331 109 L339 106 Z" fill="#f59e0b" opacity="0.8"/>
+</svg>

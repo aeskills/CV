@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- Runtime-synced from the active tenant config in js/config-loader.js -->
+  <title>Chinmaya Vidyalaya X Adobe Express for Education</title>
+  <meta name="description" content="Official Chinmaya Vidyalaya X Adobe Express for Education portal for students and educators.">
+  <meta name="application-name" content="Chinmaya Vidyalaya X Adobe Express for Education">
+  <meta name="apple-mobile-web-app-title" content="Chinmaya Vidyalaya X Adobe Express">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph / Social (updated at runtime from tenant brand config) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chinmaya Vidyalaya X Adobe Express for Education">
+  <meta property="og:site_name" content="Chinmaya Vidyalaya X Adobe Express for Education">
+  <meta property="og:description" content="Official Chinmaya Vidyalaya X Adobe Express for Education portal — launching soon.">
+  <meta property="og:image" content="assets/tenants/chinmaya-vidyalaya/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chinmaya Vidyalaya X Adobe Express for Education">
+  <meta name="twitter:description" content="Official Chinmaya Vidyalaya X Adobe Express for Education portal — launching soon.">
+  <meta name="twitter:image" content="assets/tenants/chinmaya-vidyalaya/og-image.svg">
+
+  <!-- Icons & PWA Manifest (updated at runtime from tenant config) -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="assets/tenants/chinmaya-vidyalaya/favicon.svg">
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="assets/tenants/chinmaya-vidyalaya/favicon.svg">
+  <link id="manifest-link" rel="manifest" href="manifest.webmanifest">
+
+  <!-- Google Fonts: Inter (400..900) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/app.css">
+
+  <!--
+    Google Analytics 4 (GA4) Placeholder
+    Leave commented here — set `analytics.ga4MeasurementId` in your tenant config
+    (/config/tenants/<slug>.js) to inject GA4 automatically at runtime.
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+  -->
+
+  <link rel="modulepreload" href="config/active.js">
+  <link rel="modulepreload" href="js/config-loader.js">
+  <link rel="modulepreload" href="js/router.js">
+</head>
+<body data-section="student">
+  <!-- Full-page ambient backdrop -->
+  <div class="site-bg" aria-hidden="true">
+    <div class="site-bg-image"></div>
+    <div class="site-bg-tint"></div>
+  </div>
+
+  <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
+
+  <div id="app-shell" class="app-shell">
+    <div id="header-root"></div>
+
+    <main id="main-content" class="app-main" tabindex="-1">
+      <div id="view-root" class="view-root">
+        <div class="boot-skeleton" aria-hidden="true">
+          <div class="skeleton skeleton-card" style="height: 260px; border-radius: 24px;"></div>
+          <div class="boot-grid">
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-root"></div>
+    <div id="bottom-nav-root"></div>
+  </div>
+
+  <!-- Overlays mount outside #app-shell so background content can be set inert -->
+  <div id="overlay-root"></div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <div id="route-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript-banner">
+      <h1>JavaScript Required</h1>
+      <p>Please enable JavaScript in your browser to use this education portal.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

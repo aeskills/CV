@@ -1,0 +1,122 @@
+[
+    {
+        "id":  "sch-001-6a",
+        "label":  "Class 6 - Section A",
+        "schoolId":  "sch-001",
+        "section":  "A",
+        "studentCount":  8,
+        "grade":  "Class 6"
+    },
+    {
+        "id":  "sch-001-8b",
+        "label":  "Class 8 - Section B",
+        "schoolId":  "sch-001",
+        "section":  "B",
+        "studentCount":  8,
+        "grade":  "Class 8"
+    },
+    {
+        "id":  "sch-001-10a",
+        "label":  "Class 10 - Section A",
+        "schoolId":  "sch-001",
+        "section":  "A",
+        "studentCount":  8,
+        "grade":  "Class 10"
+    },
+    {
+        "id":  "sch-002-6a",
+        "label":  "Class 6 - Section A",
+        "schoolId":  "sch-002",
+        "section":  "A",
+        "studentCount":  8,
+        "grade":  "Class 6"
+    },
+    {
+        "id":  "sch-002-8b",
+        "label":  "Class 8 - Section B",
+        "schoolId":  "sch-002",
+        "section":  "B",
+        "studentCount":  8,
+        "grade":  "Class 8"
+    },
+    {
+        "id":  "sch-002-10a",
+        "label":  "Class 10 - Section A",
+        "schoolId":  "sch-002",
+        "section":  "A",
+        "studentCount":  8,
+        "grade":  "Class 10"
+    },
+    {
+        "id":  "sch-003-6a",
+        "label":  "Class 6 - Section A",
+        "schoolId":  "sch-003",
+        "section":  "A",
+        "studentCount":  8,
+        "grade":  "Class 6"
+    },
+    {
+        "id":  "sch-003-8b",
+        "label":  "Class 8 - Section B",
+        "schoolId":  "sch-003",
+        "section":  "B",
+        "studentCount":  8,
+        "grade":  "Class 8"
+    },
+    {
+        "id":  "sch-003-10a",
+        "label":  "Class 10 - Section A",
+        "schoolId":  "sch-003",
+        "section":  "A",
+        "studentCount":  8,
+        "grade":  "Class 10"
+    },
+    {
+        "id":  "sch-004-6a",
+        "label":  "Class 6 - Section A",
+        "schoolId":  "sch-004",
+        "section":  "A",
+        "studentCount":  8,
+        "grade":  "Class 6"
+    },
+    {
+        "id":  "sch-004-8b",
+        "label":  "Class 8 - Section B",
+        "schoolId":  "sch-004",
+        "section":  "B",
+        "studentCount":  8,
+        "grade":  "Class 8"
+    },
+    {
+        "id":  "sch-004-10a",
+        "label":  "Class 10 - Section A",
+        "schoolId":  "sch-004",
+        "section":  "A",
+        "studentCount":  8,
+        "grade":  "Class 10"
+    },
+    {
+        "id":  "sch-005-6a",
+        "label":  "Class 6 - Section A",
+        "schoolId":  "sch-005",
+        "section":  "A",
+        "studentCount":  8,
+        "grade":  "Class 6"
+    },
+    {
+        "id":  "sch-005-8b",
+        "label":  "Class 8 - Section B",
+        "schoolId":  "sch-005",
+        "section":  "B",
+        "studentCount":  8,
+        "grade":  "Class 8"
+    },
+    {
+        "id":  "sch-005-10a",
+        "label":  "Class 10 - Section A",
+        "schoolId":  "sch-005",
+        "section":  "A",
+        "studentCount":  8,
+        "grade":  "Class 10"
+    }
+]

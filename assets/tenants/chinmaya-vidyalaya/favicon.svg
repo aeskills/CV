@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cvFav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#eb1000"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#cvFav)"/>
+  <path d="M32 12 C36.5 18, 38.5 23.5, 36.2 28.5 C35 31, 33 32, 32 32 C31 32, 29 31, 27.8 28.5 C25.5 23.5, 27.5 18, 32 12 Z" fill="#fde68a"/>
+  <path d="M17 35 Q32 45 47 35 Q43 45.5 32 46.5 Q21 45.5 17 35 Z" fill="#f59e0b"/>
+  <path d="M17 48 Q24.5 44.5 32 48 Q39.5 44.5 47 48 L47 52 Q39.5 49 32 52.5 Q24.5 49 17 52 Z" fill="#ffffff"/>
+</svg>

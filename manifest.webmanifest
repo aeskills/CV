@@ -1,0 +1,19 @@
+{
+  "name": "Chinmaya Vidyalaya X Adobe Express for Education",
+  "short_name": "Chinmaya Vidyalaya X Adobe Express",
+  "description": "Official Chinmaya Vidyalaya X Adobe Express for Education portal for students and educators.",
+  "start_url": "./#/student",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#ffffff",
+  "background_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "assets/tenants/chinmaya-vidyalaya/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

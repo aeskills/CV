@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eb1000"/>
+      <stop offset="100%" stop-color="#5448ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="16" fill="url(#bg)"/>
+  <circle cx="320" cy="156" r="46" fill="url(#badge)" opacity="0.14"/>
+  <rect x="292" y="128" width="56" height="56" rx="14" fill="url(#badge)"/>
+  <path d="M320 142 L324 152 L334 156 L324 160 L320 170 L316 160 L306 156 L316 152 Z" fill="#ffffff"/>
+  <text x="320" y="232" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#334155">Adobe Express for Education</text>
+</svg>

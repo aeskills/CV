@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="cvBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#eb1000"/>
+    </linearGradient>
+    <linearGradient id="cvGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#cvBg)"/>
+  <circle cx="48" cy="48" r="36" fill="none" stroke="#fde68a" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Stylized Knowledge Flame / Lamp Crest -->
+  <path d="M48 19 C54 27, 57 34, 54 41 C52.5 44.5, 49.5 46, 48 46 C46.5 46, 43.5 44.5, 42 41 C39 34, 42 27, 48 19 Z" fill="url(#cvGold)"/>
+  <path d="M48 27 C51 31.5, 52 36, 48 41.5 C44 36, 45 31.5, 48 27 Z" fill="#ffffff" fill-opacity="0.9"/>
+  <!-- Diya / Lamp bowl -->
+  <path d="M28 50 Q48 63 68 50 Q62 64 48 65 Q34 64 28 50 Z" fill="url(#cvGold)"/>
+  <!-- Open book / base arc -->
+  <path d="M26 67 Q37 62 48 67 Q59 62 70 67 L70 72 Q59 68 48 73 Q37 68 26 72 Z" fill="#ffffff" fill-opacity="0.92"/>
+  <!-- Creative spark accent -->
+  <path d="M72 22 L73.8 26.2 L78 28 L73.8 29.8 L72 34 L70.2 29.8 L66 28 L70.2 26.2 Z" fill="#fde68a"/>
+</svg>
