@@ -19,12 +19,20 @@ import {
   recordCertificateDownload,
 } from "../services/submissionService.js";
 
-function isValidHttpUrl(raw) {
+const ALLOWED_ADOBE_HOSTS = new Set([
+  "new.express.adobe.com",
+  "express.adobe.com",
+  "go.adobe.com",
+]);
+
+function isValidAdobeExpressUrl(raw) {
   const trimmed = String(raw || "").trim();
   if (!trimmed) return false;
   try {
     const parsed = new URL(trimmed);
-    return (parsed.protocol === "https:" || parsed.protocol === "http:") && parsed.hostname.includes(".");
+    const protocolOk = parsed.protocol === "https:" || parsed.protocol === "http:";
+    const host = parsed.hostname.toLowerCase();
+    return protocolOk && ALLOWED_ADOBE_HOSTS.has(host);
   } catch {
     return false;
   }
@@ -81,10 +89,15 @@ function buildDemoColumn(activity) {
       )
     );
   } else if (demo.type === "video" && demo.videoUrl) {
+    const videoSrc =
+      demo.poster || demo.videoUrl.includes("#")
+        ? demo.videoUrl
+        : `${demo.videoUrl}#t=0.001`;
     children.push(
       el("div", { className: "activity-demo-video-wrap" }, [
         el("video", {
-          src: demo.videoUrl,
+          src: videoSrc,
+          poster: demo.poster || undefined,
           controls: true,
           playsinline: true,
           preload: "metadata",
@@ -345,14 +358,17 @@ function renderActivitiesStudio(config) {
       return;
     }
 
-    // 2. Validate all 3 Activity links (accepts any valid http/https link, including same/reused links)
+    // 2. Validate & verify all 3 Activity links (strictly Adobe Express domains only)
     const links = {};
     for (const ctrl of activityControls) {
       const ok = ctrl.validateAndMark({ quiet: true });
       if (!ok) {
         ctrl.card.scrollIntoView({ behavior: "smooth", block: "center" });
         ctrl.input.focus();
-        showToast(`Please paste a valid link for Activity ${ctrl.number}.`, { type: "error" });
+        showToast(
+          `Activity ${ctrl.number}: Please paste a valid Adobe Express link (new.express.adobe.com, express.adobe.com, or go.adobe.com).`,
+          { type: "error" }
+        );
         return;
       }
       links[`activity${ctrl.number}Link`] = ctrl.input.value.trim();
@@ -382,7 +398,7 @@ function renderActivitiesStudio(config) {
       certificateDownloaded: "No",
     });
 
-    // 5. Open Certificate Preview & Download Modal
+    // 5. Open Certificate Preview & Download Modal (matching official Certificate template)
     const downloadBtn = el(
       "a",
       {
@@ -398,13 +414,19 @@ function renderActivitiesStudio(config) {
           });
         },
       },
-      [icon("ribbon", 18), "Download Certificate (PNG)"]
+      [
+        el("span", {
+          "aria-hidden": "true",
+          html: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+        }),
+        "Download Certificate (PNG)",
+      ]
     );
 
     const modalBody = el("div", { className: "cert-modal-wrap" }, [
       el("p", {
         className: "cert-modal-sub",
-        text: `Congratulations, ${details.studentName}! All 3 activities are submitted. Preview and download your Certificate of Participation below.`,
+        text: `Well done, ${details.studentName}! All 3 Adobe Express activities have been submitted. Download and save your Certificate of Participation below.`,
       }),
       el("div", { className: "cert-modal-frame" }, [
         el("img", {
@@ -413,17 +435,15 @@ function renderActivitiesStudio(config) {
           className: "cert-modal-img",
         }),
       ]),
-      el("div", { className: "cert-modal-actions" }, [
-        downloadBtn,
-        el("span", { className: "cert-modal-ref", text: `ID: ${cert.certId}` }),
-      ]),
+      el("div", { className: "cert-modal-actions" }, [downloadBtn]),
     ]);
 
     openModal({
-      badge: "Certificate Unlocked",
-      title: "Your Certificate of Participation",
+      badge: "🏆 CERTIFICATE OF PARTICIPATION",
+      title: "Congratulations! Your Certificate of Participation is Ready",
       body: modalBody,
       size: "lg",
+      className: "modal-cert-ready",
     });
   }
 
@@ -464,65 +484,82 @@ function renderActivitiesStudio(config) {
         linkInput.classList.remove("is-invalid");
         warningEl.hidden = true;
         statusBadge.className = "adobe-link-status is-valid";
-        statusBadge.textContent = "✓ Link submitted";
+        statusBadge.textContent = "✓ Adobe Express link verified";
       } else {
         statusBadge.className = "adobe-link-status";
         statusBadge.textContent = "";
       }
     }
 
+    const ADOBE_LINK_ERROR =
+      "Only official Adobe Express links are allowed — must start with https://new.express.adobe.com/, https://express.adobe.com/, or https://go.adobe.com/.";
+
+    function showInvalidLinkState(message, badgeText) {
+      setSubmittedVisual(false);
+      linkInput.classList.add("is-invalid");
+      linkInput.classList.remove("is-valid");
+      warningEl.textContent = message;
+      warningEl.hidden = false;
+      statusBadge.className = "adobe-link-status is-invalid";
+      statusBadge.textContent = badgeText;
+    }
+
     function validateAndMark({ quiet = false } = {}) {
       const val = linkInput.value.trim();
       if (!val) {
-        linkInput.classList.add("is-invalid");
-        linkInput.classList.remove("is-valid");
-        warningEl.textContent = `Please paste your Activity ${number} Adobe Express link before submitting.`;
-        warningEl.hidden = false;
-        statusBadge.className = "adobe-link-status is-invalid";
-        statusBadge.textContent = "Required";
+        showInvalidLinkState(
+          `Please paste your Activity ${number} Adobe Express link before submitting.`,
+          "Required"
+        );
         return false;
       }
-      if (!isValidHttpUrl(val)) {
-        linkInput.classList.add("is-invalid");
-        linkInput.classList.remove("is-valid");
-        warningEl.textContent = "Please paste a valid web link starting with https:// (for example https://new.express.adobe.com/...).";
-        warningEl.hidden = false;
-        statusBadge.className = "adobe-link-status is-invalid";
-        statusBadge.textContent = "Invalid link";
+      if (!isValidAdobeExpressUrl(val)) {
+        showInvalidLinkState(ADOBE_LINK_ERROR, "Invalid Adobe link");
+        if (!quiet) {
+          showToast("Only Adobe Express links (new.express.adobe.com, express.adobe.com, go.adobe.com) are allowed.", {
+            type: "error",
+          });
+        }
         return false;
       }
 
       setSubmittedVisual(true);
       if (!quiet) {
-        showToast(`Activity ${number} link submitted!`);
+        showToast(`Activity ${number} Adobe Express link verified & submitted!`);
       }
       return true;
     }
 
-    linkInput.addEventListener("input", () => {
-      linkInput.classList.remove("is-invalid");
-      warningEl.hidden = true;
+    function validateOnLiveEdit() {
+      const val = linkInput.value.trim();
       if (submitBtn.classList.contains("is-verified")) {
         setSubmittedVisual(false);
       }
+      if (!val) {
+        linkInput.classList.remove("is-invalid", "is-valid");
+        warningEl.hidden = true;
+        statusBadge.className = "adobe-link-status";
+        statusBadge.textContent = "";
+        return;
+      }
+      if (isValidAdobeExpressUrl(val)) {
+        linkInput.classList.remove("is-invalid");
+        linkInput.classList.add("is-valid");
+        warningEl.hidden = true;
+        statusBadge.className = "adobe-link-status is-valid";
+        statusBadge.textContent = "✓ Valid Adobe Express link — click Submit";
+      } else {
+        showInvalidLinkState(ADOBE_LINK_ERROR, "Only Adobe Express links allowed");
+      }
+    }
+
+    linkInput.addEventListener("input", validateOnLiveEdit);
+    linkInput.addEventListener("paste", () => {
+      setTimeout(validateOnLiveEdit, 0);
     });
 
     submitBtn.addEventListener("click", () => {
-      const ok = validateAndMark({ quiet: false });
-      if (!ok) return;
-
-      // On the 3rd (last) activity, if all earlier links & details are filled, open Certificate Preview automatically
-      if (isLast) {
-        const allLinksPresent = activityControls.every((c) => isValidHttpUrl(c.input.value.trim()));
-        const detailsFilled =
-          nameInput.value.trim() &&
-          schoolInput.value.trim() &&
-          classSelect.value.trim() &&
-          consentCheckbox.checked;
-        if (allLinksPresent && detailsFilled) {
-          tryGenerateCertificate();
-        }
-      }
+      validateAndMark({ quiet: false });
     });
 
     // Left column: Title, Skills, Instructions, Scrollable Ideas with Copy buttons, Action CTAs

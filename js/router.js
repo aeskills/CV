@@ -81,6 +81,23 @@ function parseHashPath() {
   return normalized.length > 1 ? normalized.replace(/\/+$/, "") : normalized;
 }
 
+const LAST_SECTION_KEY = "cv_last_section_v1";
+
+function getPreferredHomeRoute(config) {
+  try {
+    const saved = sessionStorage.getItem(LAST_SECTION_KEY);
+    if (saved === "educator" && config.sections?.educator?.enabled) {
+      return "/educator";
+    }
+    if (saved === "student" && config.sections?.student?.enabled) {
+      return "/student";
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return getFirstEnabledRoute(config);
+}
+
 export function createRouter(config) {
   let currentCleanup = null;
 
@@ -89,18 +106,18 @@ export function createRouter(config) {
     const announcer = document.getElementById("route-announcer");
     if (!viewRoot) return;
 
-    const firstEnabled = getFirstEnabledRoute(config);
+    const preferredHome = getPreferredHomeRoute(config);
     const path = parseHashPath();
 
-    // Empty hash -> redirect cleanly to first enabled route
+    // Empty hash -> stay on last active section (e.g. /educator) or first enabled route
     if (!path) {
-      window.location.replace(`${window.location.pathname}${window.location.search}#${firstEnabled}`);
+      window.location.replace(`${window.location.pathname}${window.location.search}#${preferredHome}`);
       return;
     }
 
-    // Known route that is disabled for this tenant -> redirect to first enabled route
+    // Known route that is disabled for this tenant -> redirect cleanly to active section home
     if (KNOWN_ROUTES[path] && !isRouteEnabled(config, path)) {
-      window.location.replace(`${window.location.pathname}${window.location.search}#${firstEnabled}`);
+      window.location.replace(`${window.location.pathname}${window.location.search}#${preferredHome}`);
       return;
     }
 
@@ -130,6 +147,11 @@ export function createRouter(config) {
     }
 
     document.body.dataset.section = section;
+    try {
+      sessionStorage.setItem(LAST_SECTION_KEY, section);
+    } catch {
+      // Ignore storage access errors
+    }
     if (config.underConstruction?.enabled) {
       document.title = `${config.underConstruction.badge || "Under Construction"} | ${appName}`;
     } else {

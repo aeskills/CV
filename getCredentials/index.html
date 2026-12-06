@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Credentials Portal | Chinmaya Vidyalaya X Adobe Express for Education</title>
+  <meta name="description" content="Download Student Credentials by school or retrieve Teacher Login Credentials for Chinmaya Vidyalaya X Adobe Express for Education.">
+  <meta name="theme-color" content="#fcf8f2">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/tenants/chinmaya-vidyalaya/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Full-page Kesariya & Warm Off-White Ambient Backdrop -->
+  <div class="site-bg" aria-hidden="true">
+    <div class="site-bg-image"></div>
+    <div class="site-bg-tint"></div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Standalone Top Navbar (zero back/forward navigation) -->
+    <header class="cred-header" role="banner">
+      <div class="cred-header-inner">
+        <div class="cred-brand" aria-label="Chinmaya Vidyalaya X Adobe Express for Education">
+          <span class="cred-brand-name">
+            Chinmaya Vidyalaya <span class="cred-brand-x">X</span> Adobe Express for Education
+          </span>
+        </div>
+
+        <a
+          class="yt-tutorials-btn"
+          href="https://www.youtube.com/@createjoyhappiness"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube Tutorials (opens in a new tab)"
+        >
+          <span class="yt-badge-icon" aria-hidden="true">
+            <svg width="22" height="16" viewBox="0 0 24 17" fill="none">
+              <rect width="24" height="17" rx="4.5" fill="#FF0000"/>
+              <path d="M9.6 4.8L16.1 8.5L9.6 12.2V4.8Z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span>YouTube Tutorials</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="cred-main" id="main-content">
+      <!-- Loading Banner (hidden once index.json loads) -->
+      <div id="portal-status" class="portal-status" role="status" aria-live="polite" hidden></div>
+
+      <!-- =================================================================
+           SECTION 1: STUDENT CREDENTIALS (Whole School Excel Download)
+           ================================================================= -->
+      <section class="cred-section" id="student-credentials" aria-labelledby="student-creds-heading">
+        <div class="section-heading-center">
+          <h1 class="section-main-title" id="student-creds-heading">Student Credentials</h1>
+        </div>
+
+        <div class="cred-card">
+          <div class="card-top-bar">
+            <span class="card-top-hint">Choose State &amp; School</span>
+            <button type="button" id="student-reset-btn" class="btn-reset-pill" title="Reset student selection">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+              <span>Reset</span>
+            </button>
+          </div>
+          <div class="cred-form-grid">
+            <!-- Step 1: Select State -->
+            <div class="form-field">
+              <label class="field-label" for="student-state-select">
+                <span class="step-chip" aria-hidden="true">1</span>
+                Select State <span class="req-star">*</span>
+              </label>
+              <div class="select-wrap">
+                <select id="student-state-select" class="field-control field-select" disabled>
+                  <option value="">Loading states...</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Step 2: Select School (Searchable) -->
+            <div class="form-field">
+              <label class="field-label" for="student-school-input">
+                <span class="step-chip" aria-hidden="true">2</span>
+                Select School <span class="req-star">*</span>
+              </label>
+              <div class="combo-wrap" id="student-school-combo">
+                <input
+                  id="student-school-input"
+                  type="text"
+                  class="field-control combo-input"
+                  placeholder="First select a State..."
+                  autocomplete="off"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-autocomplete="list"
+                  aria-controls="student-school-listbox"
+                  disabled
+                >
+                <button
+                  type="button"
+                  class="combo-clear"
+                  id="student-school-clear"
+                  aria-label="Clear selected school"
+                  hidden
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+                <span class="combo-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+                <ul id="student-school-listbox" class="combo-listbox" role="listbox" hidden></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Download Action Panel -->
+          <div id="student-download-panel" class="download-panel" hidden>
+            <div class="download-summary">
+              <div class="download-school-meta">
+                <span class="download-ready-badge">
+                  <span class="ready-dot" aria-hidden="true"></span>
+                  Ready to Download
+                </span>
+                <h2 class="download-school-name" id="student-summary-school"></h2>
+                <p class="download-school-sub" id="student-summary-sub"></p>
+              </div>
+              <div class="download-count-pill" id="student-summary-count"></div>
+            </div>
+
+            <div class="download-actions-row">
+              <button type="button" id="student-download-btn" class="btn-kesariya btn-download-main">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span id="student-download-btn-label">Download Whole School Student Credentials (.xlsx)</span>
+              </button>
+            </div>
+
+            <div class="download-included-row" aria-label="Columns included in download">
+              <span class="included-label">Columns included:</span>
+              <span class="included-chip">ID</span>
+              <span class="included-chip">Password</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tapered Kesariya Divider -->
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- =================================================================
+           SECTION 2: TEACHER CREDENTIALS (State -> School -> Teacher Number -> Popup)
+           ================================================================= -->
+      <section class="cred-section" id="teacher-credentials" aria-labelledby="teacher-creds-heading">
+        <div class="section-heading-center">
+          <span class="section-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="M7 21l5-5 5 5"/>
+            </svg>
+            For Educators
+          </span>
+          <h2 class="section-main-title" id="teacher-creds-heading">Teacher Credentials</h2>
+        </div>
+
+        <div class="cred-card">
+          <form id="teacher-lookup-form" novalidate>
+            <div class="card-top-bar">
+              <span class="card-top-hint">Choose State, School &amp; Teacher Number</span>
+              <button type="button" id="teacher-reset-btn" class="btn-reset-pill" title="Reset teacher selection">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                <span>Reset</span>
+              </button>
+            </div>
+            <div class="cred-form-grid">
+              <!-- Step 1: Select State -->
+              <div class="form-field">
+                <label class="field-label" for="teacher-state-select">
+                  <span class="step-chip" aria-hidden="true">1</span>
+                  Select State <span class="req-star">*</span>
+                </label>
+                <div class="select-wrap">
+                  <select id="teacher-state-select" class="field-control field-select" disabled>
+                    <option value="">Loading states...</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Step 2: Select School (Searchable) -->
+              <div class="form-field">
+                <label class="field-label" for="teacher-school-input">
+                  <span class="step-chip" aria-hidden="true">2</span>
+                  Select School <span class="req-star">*</span>
+                </label>
+                <div class="combo-wrap" id="teacher-school-combo">
+                  <input
+                    id="teacher-school-input"
+                    type="text"
+                    class="field-control combo-input"
+                    placeholder="First select a State..."
+                    autocomplete="off"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-autocomplete="list"
+                    aria-controls="teacher-school-listbox"
+                    disabled
+                  >
+                  <button
+                    type="button"
+                    class="combo-clear"
+                    id="teacher-school-clear"
+                    aria-label="Clear selected school"
+                    hidden
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                  </button>
+                  <span class="combo-chevron" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </span>
+                  <ul id="teacher-school-listbox" class="combo-listbox" role="listbox" hidden></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Enter Teacher Number (1, 2, 3...) -->
+            <div class="teacher-number-block" id="teacher-number-block">
+              <label class="field-label" for="teacher-number-input">
+                <span class="step-chip" aria-hidden="true">3</span>
+                Enter Teacher Number <span class="req-star">*</span>
+              </label>
+
+              <div class="teacher-input-row">
+                <div class="teacher-number-box">
+                  <span class="teacher-prefix-tag" aria-hidden="true">Teacher</span>
+                  <input
+                    id="teacher-number-input"
+                    type="text"
+                    inputmode="numeric"
+                    class="teacher-num-field"
+                    placeholder="e.g. 1, 2, 3..."
+                    autocomplete="off"
+                    disabled
+                  >
+                </div>
+
+                <button type="submit" id="teacher-submit-btn" class="btn-kesariya btn-lookup-teacher" disabled>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="7.5" cy="15.5" r="4.5"/>
+                    <path d="M10.7 12.3L20 3"/>
+                    <path d="M16 7l3 3"/>
+                    <path d="M19 4l2 2"/>
+                  </svg>
+                  <span id="teacher-submit-label">Get Credentials</span>
+                </button>
+              </div>
+
+              <p class="teacher-range-hint" id="teacher-range-hint">
+                Select a State and School first to see the available Teacher number range.
+              </p>
+              <div class="inline-error" id="teacher-error" role="alert" hidden></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal One-Line Footer (no navigation links) -->
+    <footer class="cred-footer" role="contentinfo">
+      <span class="cred-footer-text">
+        Chinmaya Vidyalaya <span class="cred-brand-x">X</span> Adobe Express for Education
+      </span>
+    </footer>
+  </div>
+
+  <!-- Teacher Credentials Popup Modal -->
+  <div id="modal-root" class="modal-root" hidden></div>
+
+  <!-- Toast Region -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

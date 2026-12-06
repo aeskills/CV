@@ -1,0 +1,158 @@
+{
+  "generatedAt": "2026-12-06T11:06:58.1725422Z",
+  "totalSchools": 85,
+  "totalStudents": 101823,
+  "totalTeachers": 5239,
+  "states": [
+    {
+      "name": "Andhra Pradesh",
+      "schools": [
+        {"slug":"andhra-pradesh--chhv-hindupur","name":"CHHV HINDUPUR","code":"28225791365","studentCount":242,"teacherCount":10},
+        {"slug":"andhra-pradesh--csr-cv-khajipalem","name":"CSR CV KHAJIPALEM","code":"28175500518","studentCount":161,"teacherCount":18},
+        {"slug":"andhra-pradesh--cv-ellayapalle","name":"CV ELLAYAPALLE","code":"28204400805","studentCount":467,"teacherCount":24},
+        {"slug":"andhra-pradesh--cv-guntur","name":"CV GUNTUR","code":"28172691247","studentCount":286,"teacherCount":20},
+        {"slug":"andhra-pradesh--cv-tirupati","name":"CV TIRUPATI","code":"28231202601","studentCount":960,"teacherCount":51},
+        {"slug":"andhra-pradesh--dvdbs-cv-hindupur","name":"DVDBS CV HINDUPUR","code":"28225790543/28225790595","studentCount":1105,"teacherCount":53},
+        {"slug":"andhra-pradesh--gvk-cv-nellore","name":"GVK CV NELLORE","code":"28192701216","studentCount":598,"teacherCount":38},
+        {"slug":"andhra-pradesh--sricity-cv-tada","name":"SRICITY CV TADA","code":"28231702904","studentCount":1265,"teacherCount":63}
+      ]
+    },
+    {
+      "name": "Assam",
+      "schools": [
+        {"slug":"assam--gnt-cv-guwahati","name":"GNT CV GUWAHATI","code":"18271102643","studentCount":265,"teacherCount":21}
+      ]
+    },
+    {
+      "name": "Delhi",
+      "schools": [
+        {"slug":"delhi--cv-new-delhi","name":"CV NEW DELHI","code":"7080316508","studentCount":1900,"teacherCount":93}
+      ]
+    },
+    {
+      "name": "Jharkhand",
+      "schools": [
+        {"slug":"jharkhand--cv-bistupur","name":"CV BISTUPUR","code":"20180318527","studentCount":1538,"teacherCount":77},
+        {"slug":"jharkhand--cv-bokaro","name":"CV BOKARO","code":"20130320156","studentCount":5175,"teacherCount":196},
+        {"slug":"jharkhand--vb-cv-telco-colony","name":"VB CV TELCO COLONY","code":"20180310804","studentCount":6366,"teacherCount":192}
+      ]
+    },
+    {
+      "name": "Karnataka",
+      "schools": [
+        {"slug":"karnataka--ceps-hubbali","name":"CEPS HUBBALI","code":"29090603305","studentCount":1725,"teacherCount":98},
+        {"slug":"karnataka--cgv-chokkahalli","name":"CGV CHOKKAHALLI","code":"29190708202","studentCount":1339,"teacherCount":68},
+        {"slug":"karnataka--cipu-kolar","name":"CIPU KOLAR","code":"29190708203","studentCount":920,"teacherCount":29},
+        {"slug":"karnataka--cpu-college-hubbali","name":"CPU COLLEGE HUBBALI","code":"29090603322","studentCount":580,"teacherCount":24},
+        {"slug":"karnataka--cv-banashankari","name":"CV BANASHANKARI","code":"29200129817","studentCount":1183,"teacherCount":64},
+        {"slug":"karnataka--cv-kolar","name":"CV KOLAR","code":"0","studentCount":3077,"teacherCount":135},
+        {"slug":"karnataka--cv-koramangala","name":"CV KORAMANGALA","code":"29200903852","studentCount":2792,"teacherCount":118},
+        {"slug":"karnataka--cv-mandya","name":"CV MANDYA","code":"29220417306","studentCount":1294,"teacherCount":89},
+        {"slug":"karnataka--cv-mysore","name":"CV MYSORE","code":"29260702908","studentCount":207,"teacherCount":29},
+        {"slug":"karnataka--cv-st-johns-road-bangalore","name":"CV ST JOHNS ROAD BANGALORE","code":"29280601424","studentCount":1035,"teacherCount":52},
+        {"slug":"karnataka--cv-vivekananda-colony","name":"CV VIVEKANANDA COLONY","code":"29090603307","studentCount":1380,"teacherCount":71}
+      ]
+    },
+    {
+      "name": "Kerala",
+      "schools": [
+        {"slug":"kerala--cv-alappuzha","name":"CV ALAPPUZHA","code":"32110100605","studentCount":700,"teacherCount":45},
+        {"slug":"kerala--cv-attukal","name":"CV ATTUKAL","code":"32141100613","studentCount":2283,"teacherCount":95},
+        {"slug":"kerala--cv-badiadka","name":"CV BADIADKA","code":"32010200417","studentCount":536,"teacherCount":28},
+        {"slug":"kerala--cv-calicut","name":"CV CALICUT","code":"0","studentCount":123,"teacherCount":21},
+        {"slug":"kerala--cv-chengannur","name":"CV CHENGANNUR","code":"32110300127","studentCount":2213,"teacherCount":78},
+        {"slug":"kerala--cv-kalladathur","name":"CV KALLADATHUR","code":"32061300312","studentCount":466,"teacherCount":37},
+        {"slug":"kerala--cv-kanhangad","name":"CV KANHANGAD","code":"32010500135","studentCount":550,"teacherCount":35},
+        {"slug":"kerala--cv-kannur","name":"CV KANNUR","code":"32020100903","studentCount":2479,"teacherCount":155},
+        {"slug":"kerala--cv-kasaragod","name":"CV KASARAGOD","code":"32010300422","studentCount":1892,"teacherCount":97},
+        {"slug":"kerala--cv-kattakada","name":"CV KATTAKADA","code":"32140400217","studentCount":1064,"teacherCount":58},
+        {"slug":"kerala--cv-kollam","name":"CV KOLLAM","code":"32130900714","studentCount":772,"teacherCount":47},
+        {"slug":"kerala--cv-kollengode","name":"CV KOLLENGODE","code":"32060500413","studentCount":612,"teacherCount":36},
+        {"slug":"kerala--cv-kottayam","name":"CV KOTTAYAM","code":"32100701015","studentCount":1380,"teacherCount":69},
+        {"slug":"kerala--cv-kunnumpuram","name":"CV KUNNUMPURAM","code":"32141001206","studentCount":1256,"teacherCount":64},
+        {"slug":"kerala--cv-kurumathur","name":"CV KURUMATHUR","code":"32021000416","studentCount":125,"teacherCount":13},
+        {"slug":"kerala--cv-manjeri","name":"CV MANJERI","code":"32050600661","studentCount":266,"teacherCount":18},
+        {"slug":"kerala--cv-naruvamood","name":"CV NARUVAMOOD","code":"32140200319","studentCount":903,"teacherCount":48},
+        {"slug":"kerala--cv-nileshware","name":"CV NILESHWARE","code":"32010500215","studentCount":400,"teacherCount":26},
+        {"slug":"kerala--cv-pallavur","name":"CV PALLAVUR","code":"32060500717","studentCount":1320,"teacherCount":66},
+        {"slug":"kerala--cv-payyanur","name":"CV PAYYANUR","code":"32021200909","studentCount":1198,"teacherCount":66},
+        {"slug":"kerala--cv-taliparamba","name":"CV TALIPARAMBA","code":"32021000620","studentCount":1558,"teacherCount":69},
+        {"slug":"kerala--cv-tattamangalam","name":"CV TATTAMANGALAM","code":"32060400210","studentCount":1385,"teacherCount":63},
+        {"slug":"kerala--cv-thrissur","name":"CV THRISSUR","code":"32071211103","studentCount":1704,"teacherCount":89},
+        {"slug":"kerala--cv-tripunitura","name":"CV TRIPUNITURA","code":"32081300413","studentCount":2430,"teacherCount":112},
+        {"slug":"kerala--cv-vaduthala","name":"CV VADUTHALA","code":"32080303411","studentCount":2291,"teacherCount":101},
+        {"slug":"kerala--cv-vazhuthacaud","name":"CV VAZHUTHACAUD","code":"32141100312","studentCount":1063,"teacherCount":52},
+        {"slug":"kerala--cv-west-cochin-kannamaly","name":"CV WEST COCHIN KANNAMALY","code":"32080800807","studentCount":1309,"teacherCount":82}
+      ]
+    },
+    {
+      "name": "Madhya Pradesh",
+      "schools": [
+        {"slug":"madhya-pradesh--cv-satna","name":"CV SATNA","code":"23130721105","studentCount":291,"teacherCount":32}
+      ]
+    },
+    {
+      "name": "Maharashtra",
+      "schools": [
+        {"slug":"maharashtra--ccmt-mumbai-mission-hq","name":"CCMT MUMBAI MISSION HQ","code":"0","studentCount":0,"teacherCount":170},
+        {"slug":"maharashtra--civ-boisar","name":"CIV BOISAR","code":"0","studentCount":200,"teacherCount":35},
+        {"slug":"maharashtra--cv-tarapur","name":"CV TARAPUR","code":"27361116004","studentCount":1800,"teacherCount":74},
+        {"slug":"maharashtra--cv-worli","name":"CV WORLI","code":"0","studentCount":35,"teacherCount":8},
+        {"slug":"maharashtra--nvcv-shegaon","name":"NVCV SHEGAON","code":"27041202202","studentCount":1319,"teacherCount":75}
+      ]
+    },
+    {
+      "name": "Odisha",
+      "schools": [
+        {"slug":"odisha--cv-chhend-colony","name":"CV CHHEND COLONY","code":"21052003272","studentCount":3100,"teacherCount":87},
+        {"slug":"odisha--cv-deogarh","name":"CV DEOGARH","code":"21040302303","studentCount":900,"teacherCount":45},
+        {"slug":"odisha--cv-lathikata","name":"CV LATHIKATA","code":"21051105875","studentCount":500,"teacherCount":16},
+        {"slug":"odisha--cv-sec-7-rourkela-cbse","name":"CV SEC 7 ROURKELA CBSE","code":"21052003910","studentCount":380,"teacherCount":18},
+        {"slug":"odisha--cv-sec-7-rourkela-om","name":"CV SEC 7 ROURKELA OM","code":"21052003904","studentCount":577,"teacherCount":32}
+      ]
+    },
+    {
+      "name": "Tamil Nadu",
+      "schools": [
+        {"slug":"tamil-nadu--aupet-cv-palayamkottai","name":"AUPET CV PALAYAMKOTTAI","code":"33292002107","studentCount":951,"teacherCount":58},
+        {"slug":"tamil-nadu--ccmtec-edu-hq","name":"CCMTEC EDU HQ","code":"0","studentCount":0,"teacherCount":10},
+        {"slug":"tamil-nadu--chhv-thamaraipakkam","name":"CHHV THAMARAIPAKKAM","code":"33010401802","studentCount":339,"teacherCount":21},
+        {"slug":"tamil-nadu--cirs-coimbatore","name":"CIRS COIMBATORE","code":"33120601009","studentCount":714,"teacherCount":81},
+        {"slug":"tamil-nadu--cv-anna-nagar","name":"CV ANNA NAGAR","code":"33020500720","studentCount":2460,"teacherCount":113},
+        {"slug":"tamil-nadu--cv-cbse-vadavalli","name":"CV CBSE VADAVALLI","code":"33120600122","studentCount":1313,"teacherCount":76},
+        {"slug":"tamil-nadu--cv-mandakolathur","name":"CV MANDAKOLATHUR","code":"33061103204","studentCount":584,"teacherCount":29},
+        {"slug":"tamil-nadu--cv-mhss-vadavalli","name":"CV MHSS VADAVALLI","code":"33120600111","studentCount":968,"teacherCount":48},
+        {"slug":"tamil-nadu--cv-nagapattinam","name":"CV NAGAPATTINAM","code":"33190103020","studentCount":1574,"teacherCount":123},
+        {"slug":"tamil-nadu--cv-pacr-mhss-rajapalayam","name":"CV PACR MHSS RAJAPALAYAM","code":"33260612708","studentCount":499,"teacherCount":31},
+        {"slug":"tamil-nadu--cv-pacr-ssnps-rajapalayam","name":"CV PACR SSNPS RAJAPALAYAM","code":"33260604701","studentCount":483,"teacherCount":29},
+        {"slug":"tamil-nadu--cv-rs-puram","name":"CV RS PURAM","code":"33120100204","studentCount":726,"teacherCount":40},
+        {"slug":"tamil-nadu--cv-salem","name":"CV SALEM","code":"33080902316","studentCount":504,"teacherCount":23},
+        {"slug":"tamil-nadu--cv-slr-rajapalayam","name":"CV SLR RAJAPALAYAM","code":"0","studentCount":805,"teacherCount":58},
+        {"slug":"tamil-nadu--cv-srirangam","name":"CV SRIRANGAM","code":"33150103123","studentCount":1252,"teacherCount":63},
+        {"slug":"tamil-nadu--cv-sss-virugambakkam","name":"CV SSS VIRUGAMBAKKAM","code":"33020500821","studentCount":2468,"teacherCount":109},
+        {"slug":"tamil-nadu--cv-taylors-road-kilpauk","name":"CV TAYLORS ROAD KILPAUK","code":"33020501332","studentCount":2600,"teacherCount":110},
+        {"slug":"tamil-nadu--vgn-cv-avadi","name":"VGN CV AVADI","code":"33010506903","studentCount":1645,"teacherCount":79}
+      ]
+    },
+    {
+      "name": "Telangana",
+      "schools": [
+        {"slug":"telangana--cv-begumpet","name":"CV BEGUMPET","code":"36220190419","studentCount":1559,"teacherCount":93},
+        {"slug":"telangana--gmr-cv-shamshabad","name":"GMR CV SHAMSHABAD","code":"36231904178","studentCount":1444,"teacherCount":71}
+      ]
+    },
+    {
+      "name": "Uttar Pradesh",
+      "schools": [
+        {"slug":"uttar-pradesh--cv-samesi","name":"CV SAMESI","code":"0","studentCount":200,"teacherCount":13},
+        {"slug":"uttar-pradesh--cv-unchahar","name":"CV UNCHAHAR","code":"0","studentCount":1380,"teacherCount":52}
+      ]
+    },
+    {
+      "name": "West Bengal",
+      "schools": [
+        {"slug":"west-bengal--shib-shankar-shishu-niketan-kolkata","name":"SHIB SHANKAR SHISHU NIKETAN KOLKATA","code":"0","studentCount":115,"teacherCount":14}
+      ]
+    }
+  ]
+}

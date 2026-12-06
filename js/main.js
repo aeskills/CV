@@ -7,6 +7,7 @@
 import { loadTenantConfig } from "./config-loader.js";
 import { renderFooter } from "./components/Footer.js";
 import { mountUnderConstruction } from "./components/UnderConstruction.js";
+import { mountYoutubePromo } from "./components/YoutubePromoModal.js";
 import { createRouter } from "./router.js";
 
 async function bootstrap() {
@@ -16,6 +17,7 @@ async function bootstrap() {
     const router = createRouter(config);
     router.start();
     mountUnderConstruction(config);
+    mountYoutubePromo(config);
     registerServiceWorker();
   } catch (err) {
     console.error("[main] Failed to bootstrap application:", err);

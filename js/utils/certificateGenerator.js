@@ -1,7 +1,7 @@
 /**
  * Client-Side Certificate of Participation Generator (HTML5 Canvas -> PNG)
- * Produces a high-resolution (1600x1130) Kesariya, Gold & Warm Off-White certificate
- * branded to the active tenant config — zero external dependencies.
+ * Produces a crisp 1600x1040 Adobe Express for Education Creative Activity
+ * Certificate of Participation matching the official template design — zero external dependencies.
  */
 
 function makeCertId(prefix = "CV-AE") {
@@ -32,14 +32,15 @@ export function generateCertificate({
   schoolName = "",
   grade = "",
   section = "",
-  brandName = "Chinmaya Vidyalaya X Adobe Express for Education",
-  regionName = "Chinmaya Vidyalaya",
   certificateTitle = "Certificate of Participation",
-  certificateSubtitle = "has successfully completed all three creative classroom activities using Adobe Express for Education — Comic Strip Creation, Generative AI Design, and Character Animation.",
   certPrefix = "CV-AE",
 } = {}) {
   const width = 1600;
-  const height = 1130;
+  const height = 1040;
+  const radius = 26;
+  const topBannerH = 326;
+  const botBannerH = 164;
+
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -52,215 +53,198 @@ export function generateCertificate({
     year: "numeric",
   });
 
-  // 1. Warm Off-White Pearl Base
-  const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-  bgGrad.addColorStop(0, "#fffdf9");
-  bgGrad.addColorStop(0.5, "#fcf6ec");
-  bgGrad.addColorStop(1, "#fff4e4");
-  ctx.fillStyle = bgGrad;
+  // Clip entire certificate inside a clean rounded card
+  ctx.save();
+  drawRoundedRect(ctx, 0, 0, width, height, radius);
+  ctx.clip();
+
+  // 1. Crisp Pure White Card Base
+  ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, width, height);
 
-  // Subtle sunlit corner halos
-  const halo1 = ctx.createRadialGradient(140, 140, 20, 140, 140, 460);
-  halo1.addColorStop(0, "rgba(255, 107, 0, 0.14)");
-  halo1.addColorStop(1, "rgba(255, 107, 0, 0)");
-  ctx.fillStyle = halo1;
-  ctx.fillRect(0, 0, width, height);
-
-  const halo2 = ctx.createRadialGradient(width - 140, height - 140, 20, width - 140, height - 140, 520);
-  halo2.addColorStop(0, "rgba(244, 161, 0, 0.16)");
-  halo2.addColorStop(1, "rgba(244, 161, 0, 0)");
-  ctx.fillStyle = halo2;
-  ctx.fillRect(0, 0, width, height);
-
-  // 2. Top & Bottom Kesariya-Gold Ribbons
-  const ribbonGrad = ctx.createLinearGradient(0, 0, width, 0);
-  ribbonGrad.addColorStop(0, "#d93800");
-  ribbonGrad.addColorStop(0.32, "#ff6b00");
-  ribbonGrad.addColorStop(0.65, "#ffb703");
-  ribbonGrad.addColorStop(1, "#e85d04");
-  ctx.fillStyle = ribbonGrad;
-  ctx.fillRect(0, 0, width, 18);
-  ctx.fillRect(0, height - 18, width, 18);
-
-  // 3. Double Decorative Frame
-  ctx.strokeStyle = "rgba(232, 93, 4, 0.32)";
-  ctx.lineWidth = 3;
-  drawRoundedRect(ctx, 44, 44, width - 88, height - 88, 28);
-  ctx.stroke();
-
-  ctx.strokeStyle = "rgba(244, 161, 0, 0.45)";
-  ctx.lineWidth = 1.5;
-  drawRoundedRect(ctx, 62, 62, width - 124, height - 124, 20);
-  ctx.stroke();
-
-  // 4. Top Brand Pill
-  ctx.fillStyle = "#ffebd6";
-  drawRoundedRect(ctx, width / 2 - 330, 108, 660, 50, 25);
-  ctx.fill();
-  ctx.strokeStyle = "rgba(232, 93, 4, 0.32)";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#9a3412";
-  ctx.font = "800 20px 'Plus Jakarta Sans', Inter, sans-serif";
-  ctx.fillText(brandName.toUpperCase(), width / 2, 140);
-
-  // 5. Main Certificate Title
-  const titleGrad = ctx.createLinearGradient(width / 2 - 360, 0, width / 2 + 360, 0);
-  titleGrad.addColorStop(0, "#2a1508");
-  titleGrad.addColorStop(0.45, "#c84300");
-  titleGrad.addColorStop(1, "#e85d04");
-  ctx.fillStyle = titleGrad;
-  ctx.font = "700 66px 'Playfair Display', Georgia, serif";
-  ctx.fillText(certificateTitle, width / 2, 258);
-
-  // Accent divider line
-  ctx.fillStyle = ribbonGrad;
-  drawRoundedRect(ctx, width / 2 - 110, 284, 220, 5, 3);
-  ctx.fill();
-
-  // 6. "This certificate is proudly presented to"
-  ctx.fillStyle = "#7c5a43";
-  ctx.font = "600 24px 'DM Sans', Inter, sans-serif";
-  ctx.fillText("THIS CERTIFICATE IS PROUDLY PRESENTED TO", width / 2, 355);
-
-  // 7. Student Name (auto-sized if long)
-  const cleanName = String(studentName || "Student").trim();
-  let nameSize = 68;
-  ctx.font = `800 ${nameSize}px 'Plus Jakarta Sans', Inter, sans-serif`;
-  while (ctx.measureText(cleanName).width > 1220 && nameSize > 34) {
-    nameSize -= 4;
-    ctx.font = `800 ${nameSize}px 'Plus Jakarta Sans', Inter, sans-serif`;
-  }
-  ctx.fillStyle = "#2a1508";
-  ctx.fillText(cleanName, width / 2, 448);
-
-  // Underline under name
-  ctx.strokeStyle = "rgba(232, 93, 4, 0.35)";
-  ctx.lineWidth = 2;
+  // =========================================================================
+  // 2. TOP VIBRANT ADOBE EXPRESS SPECTRUM BANNER
+  //    Magenta -> Red-Orange -> Luminous Yellow -> Electric Lime Green
+  // =========================================================================
+  ctx.save();
   ctx.beginPath();
-  ctx.moveTo(width / 2 - 360, 474);
-  ctx.lineTo(width / 2 + 360, 474);
+  ctx.rect(0, 0, width, topBannerH);
+  ctx.clip();
+
+  const topGrad = ctx.createLinearGradient(0, 0, width, 0);
+  topGrad.addColorStop(0.0, "#ff0099");
+  topGrad.addColorStop(0.24, "#ff0090");
+  topGrad.addColorStop(0.36, "#ff3c00");
+  topGrad.addColorStop(0.54, "#ffaa00");
+  topGrad.addColorStop(0.70, "#e2ff00");
+  topGrad.addColorStop(0.86, "#40f000");
+  topGrad.addColorStop(1.0, "#00e600");
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, width, topBannerH);
+
+  // Soft angled magenta-to-crimson facet on left-center (matches diagonal sweep in reference)
+  const facetGrad = ctx.createLinearGradient(0, 0, width * 0.42, topBannerH);
+  facetGrad.addColorStop(0, "rgba(255, 0, 145, 0.82)");
+  facetGrad.addColorStop(0.65, "rgba(255, 0, 128, 0.55)");
+  facetGrad.addColorStop(1, "rgba(255, 56, 0, 0)");
+  ctx.fillStyle = facetGrad;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(width * 0.32, 0);
+  ctx.lineTo(width * 0.39, topBannerH);
+  ctx.lineTo(0, topBannerH);
+  ctx.closePath();
+  ctx.fill();
+
+  // Decorative fine white line-art creative pencil / flowing ribbon flourish on right edge
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.48)";
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  // Left flowing creative curve
+  ctx.beginPath();
+  ctx.moveTo(1205, 8);
+  ctx.bezierCurveTo(1235, 92, 1320, 118, 1345, 196);
+  ctx.lineTo(1366, 260);
   ctx.stroke();
 
-  // 8. Class, Section & School Line
-  const classPart = [grade, section ? `Section ${section}` : ""].filter(Boolean).join(" • ");
-  const metaLine = [classPart, schoolName].filter(Boolean).join("  |  ");
-  ctx.fillStyle = "#9a3412";
-  ctx.font = "700 26px 'DM Sans', Inter, sans-serif";
-  ctx.fillText(metaLine, width / 2, 532);
+  // Right flowing creative curve
+  ctx.beginPath();
+  ctx.moveTo(1538, 10);
+  ctx.bezierCurveTo(1535, 118, 1435, 112, 1405, 198);
+  ctx.lineTo(1386, 260);
+  ctx.stroke();
 
-  // 9. Body Copy (wrapped cleanly)
-  ctx.fillStyle = "#4e311e";
-  ctx.font = "500 24px 'DM Sans', Inter, sans-serif";
-  const words = certificateSubtitle.split(/\s+/);
-  const lines = [];
-  let line = "";
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w;
-    if (ctx.measureText(test).width > 1140) {
-      lines.push(line);
-      line = w;
-    } else {
-      line = test;
-    }
-  }
-  if (line) lines.push(line);
-  lines.forEach((l, idx) => {
-    ctx.fillText(l, width / 2, 608 + idx * 38);
-  });
+  // Inner loop swirl above pencil nib
+  ctx.beginPath();
+  ctx.moveTo(1352, 8);
+  ctx.bezierCurveTo(1322, 76, 1388, 120, 1425, 100);
+  ctx.bezierCurveTo(1465, 78, 1468, 22, 1434, 8);
+  ctx.stroke();
 
-  // 10. 3 Activity Badges Row
-  const pills = [
-    "✓ Activity 1: Comic Strip",
-    "✓ Activity 2: Generate Image",
-    "✓ Activity 3: Animate a Character",
-  ];
-  const pillW = 340;
-  const pillGap = 28;
-  const startX = width / 2 - (pills.length * pillW + (pills.length - 1) * pillGap) / 2;
-  const pillY = 748;
+  // Stylized pencil tip & baseline rules
+  ctx.beginPath();
+  ctx.moveTo(1356, 232);
+  ctx.lineTo(1396, 232);
+  ctx.lineTo(1376, 286);
+  ctx.closePath();
+  ctx.stroke();
 
-  pills.forEach((label, idx) => {
-    const x = startX + idx * (pillW + pillGap);
-    ctx.fillStyle = "#fff6ea";
-    drawRoundedRect(ctx, x, pillY, pillW, 50, 25);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(232, 93, 4, 0.3)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(1284, 304);
+  ctx.lineTo(1488, 304);
+  ctx.moveTo(1306, 314);
+  ctx.lineTo(1468, 314);
+  ctx.stroke();
 
-    ctx.fillStyle = "#9a3412";
-    ctx.font = "700 19px 'DM Sans', Inter, sans-serif";
-    ctx.fillText(label, x + pillW / 2, pillY + 32);
-  });
-
-  // 11. Bottom Signature / Seal / Metadata Row
-  const footY = 930;
-
-  // Left: Date
+  // Top-left brand text: "Adobe Express / for Education"
   ctx.textAlign = "left";
-  ctx.fillStyle = "#2a1508";
-  ctx.font = "700 22px 'Plus Jakarta Sans', Inter, sans-serif";
-  ctx.fillText(dateStr, 150, footY);
-  ctx.strokeStyle = "rgba(180, 83, 9, 0.3)";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(150, footY + 14);
-  ctx.lineTo(430, footY + 14);
-  ctx.stroke();
-  ctx.fillStyle = "#86634b";
-  ctx.font = "600 16px 'DM Sans', Inter, sans-serif";
-  ctx.fillText("DATE OF ISSUE", 150, footY + 42);
+  ctx.fillStyle = "#180a26";
+  ctx.font = "800 32px 'Plus Jakarta Sans', 'Inter', sans-serif";
+  ctx.fillText("Adobe Express", 48, 72);
+  ctx.font = "800 30px 'Plus Jakarta Sans', 'Inter', sans-serif";
+  ctx.fillText("for Education", 48, 112);
 
-  // Center: Gold-Kesariya Seal
-  const sealX = width / 2;
-  const sealY = footY + 4;
-  ctx.beginPath();
-  ctx.arc(sealX, sealY, 54, 0, Math.PI * 2);
-  const sealGrad = ctx.createLinearGradient(sealX - 54, sealY - 54, sealX + 54, sealY + 54);
-  sealGrad.addColorStop(0, "#ff6b00");
-  sealGrad.addColorStop(1, "#f4a100");
-  ctx.fillStyle = sealGrad;
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.arc(sealX, sealY, 44, 0, Math.PI * 2);
-  ctx.strokeStyle = "rgba(255, 253, 249, 0.7)";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
+  // Center white bold banner heading
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff";
-  ctx.font = "800 16px 'Plus Jakarta Sans', Inter, sans-serif";
-  ctx.fillText("ADOBE", sealX, sealY - 4);
-  ctx.font = "700 14px 'Plus Jakarta Sans', Inter, sans-serif";
-  ctx.fillText("EXPRESS", sealX, sealY + 16);
+  ctx.shadowColor = "rgba(0, 0, 0, 0.14)";
+  ctx.shadowBlur = 12;
+  ctx.font = "800 44px 'Plus Jakarta Sans', 'Inter', sans-serif";
+  ctx.fillText("Adobe Express for Education", width / 2, 174);
+  ctx.font = "800 52px 'Plus Jakarta Sans', 'Inter', sans-serif";
+  ctx.fillText("Creative Activity", width / 2, 240);
+  ctx.shadowBlur = 0;
+  ctx.restore();
 
-  // Right: Program Attribution
-  ctx.textAlign = "right";
-  ctx.fillStyle = "#2a1508";
-  ctx.font = "700 22px 'Plus Jakarta Sans', Inter, sans-serif";
-  ctx.fillText(regionName, width - 150, footY);
-  ctx.beginPath();
-  ctx.moveTo(width - 430, footY + 14);
-  ctx.lineTo(width - 150, footY + 14);
-  ctx.stroke();
-  ctx.fillStyle = "#86634b";
-  ctx.font = "600 16px 'DM Sans', Inter, sans-serif";
-  ctx.fillText("ADOBE EXPRESS FOR EDUCATION", width - 150, footY + 42);
-
-  // Bottom Certificate Ref ID
+  // =========================================================================
+  // 3. CLEAN WHITE CENTER BODY (Exact Hierarchy from Reference)
+  // =========================================================================
   ctx.textAlign = "center";
-  ctx.fillStyle = "#916d55";
-  ctx.font = "600 15px ui-monospace, Menlo, Consolas, monospace";
-  ctx.fillText(`Certificate ID: ${certId}`, width / 2, height - 52);
+
+  // Main Title
+  ctx.fillStyle = "#1b1035";
+  ctx.font = "800 62px 'Plus Jakarta Sans', 'Inter', sans-serif";
+  ctx.fillText(certificateTitle || "Certificate of Participation", width / 2, 434);
+
+  // Subtitle
+  ctx.fillStyle = "#22133d";
+  ctx.font = "700 24px 'Plus Jakarta Sans', 'Inter', sans-serif";
+  ctx.fillText("This is presented to", width / 2, 488);
+
+  // Student Name (elegant bold italic serif, auto-sized for long names)
+  const cleanName = String(studentName || "Student").trim();
+  let nameSize = 60;
+  ctx.font = `italic 700 ${nameSize}px 'Playfair Display', Georgia, serif`;
+  while (ctx.measureText(cleanName).width > 1060 && nameSize > 32) {
+    nameSize -= 3;
+    ctx.font = `italic 700 ${nameSize}px 'Playfair Display', Georgia, serif`;
+  }
+  ctx.fillStyle = "#260f47";
+  ctx.fillText(cleanName, width / 2, 578);
+
+  // Crisp signature underline directly beneath the name
+  ctx.strokeStyle = "#31204c";
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(width / 2 - 380, 604);
+  ctx.lineTo(width / 2 + 380, 604);
+  ctx.stroke();
+
+  // School & Class-Section Line (e.g., "Chinmaya Vidyalaya, Class 10-A")
+  const gradeWithSection =
+    grade && section ? `${grade}-${section}` : grade || (section ? `Section ${section}` : "");
+  const schoolClassLine = [schoolName, gradeWithSection].filter(Boolean).join(", ");
+  ctx.fillStyle = "#3d2f54";
+  ctx.font = "500 25px 'DM Sans', 'Inter', sans-serif";
+  ctx.fillText(schoolClassLine, width / 2, 650);
+
+  // Two-line Citation Text (exact wording from reference)
+  ctx.fillStyle = "#33264a";
+  ctx.font = "500 24px 'DM Sans', 'Inter', sans-serif";
+  ctx.fillText(
+    "for actively participating in the Adobe Express for Education Creative Activity",
+    width / 2,
+    732
+  );
+  ctx.fillText(
+    "and demonstrating creativity and innovative use of the platform.",
+    width / 2,
+    772
+  );
+
+  // =========================================================================
+  // 4. BOTTOM VIBRANT SPECTRUM FOOTER STRIP
+  //    Sky Blue -> Electric Violet -> Vivid Purple -> Hot Magenta-Red
+  // =========================================================================
+  const botY = height - botBannerH;
+  const botGrad = ctx.createLinearGradient(0, botY, width, botY);
+  botGrad.addColorStop(0.0, "#63a6ff");
+  botGrad.addColorStop(0.11, "#6c5cff");
+  botGrad.addColorStop(0.24, "#8400ff");
+  botGrad.addColorStop(0.48, "#b000f5");
+  botGrad.addColorStop(0.76, "#e600b8");
+  botGrad.addColorStop(1.0, "#ff006a");
+  ctx.fillStyle = botGrad;
+  ctx.fillRect(0, botY, width, botBannerH);
+
+  // Right-aligned award date
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "600 24px 'DM Sans', 'Inter', sans-serif";
+  ctx.fillText(`The certificate is awarded on: ${dateStr}`, width - 56, botY + 92);
+
+  // Subtle card border
+  ctx.restore();
+  ctx.strokeStyle = "rgba(27, 16, 53, 0.08)";
+  ctx.lineWidth = 2;
+  drawRoundedRect(ctx, 1, 1, width - 2, height - 2, radius);
+  ctx.stroke();
 
   return {
     certId,
     dataUrl: canvas.toDataURL("image/png"),
-    fileName: `${cleanName.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "Student"}-Adobe-Express-Certificate.png`,
+    fileName: `${cleanName.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "Student"}-Certificate-of-Participation.png`,
   };
 }

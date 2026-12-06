@@ -4,7 +4,7 @@
    any data/mock/credentials.json response.
    ========================================================================== */
 
-const CACHE_NAME = "ae-edu-shell-v6";
+const CACHE_NAME = "ae-edu-shell-v7";
 
 const APP_SHELL_URLS = [
   "./",
@@ -33,6 +33,7 @@ const APP_SHELL_URLS = [
   "./js/components/Toast.js",
   "./js/components/Skeleton.js",
   "./js/components/UnderConstruction.js",
+  "./js/components/YoutubePromoModal.js",
   "./js/services/credentialsService.js",
   "./js/services/adapters/mockAdapter.js",
   "./js/services/adapters/sheetsAdapter.js",
@@ -55,9 +56,11 @@ function isNeverCacheRequest(url) {
   const href = url.href.toLowerCase();
   const pathname = url.pathname.toLowerCase();
 
-  // Never cache credentials files, mock data, or dynamic API calls
+  // Never cache credentials files, mock data, Excel files, or dynamic API calls
   if (
     pathname.includes("credentials") ||
+    pathname.includes("/getcredentials/data/") ||
+    pathname.endsWith(".xlsx") ||
     pathname.includes("/data/mock/") ||
     url.searchParams.has("action") ||
     href.includes("script.google.com") ||

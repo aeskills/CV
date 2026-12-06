@@ -176,6 +176,24 @@ export default {
     statusText: "Coming Soon • Stay Tuned",
   },
 
+  youtubePromo: {
+    enabled: true,
+    showNavbarButton: true,
+    badge: "YOUTUBE CHANNEL",
+    channelName: "Create Joy Happiness",
+    channelHandle: "@createjoyhappiness",
+    channelUrl: "https://www.youtube.com/@createjoyhappiness",
+    subscribeUrl: "https://www.youtube.com/@createjoyhappiness?sub_confirmation=1",
+    heading: "Explore Adobe Express Independently!",
+    description:
+      "Subscribe to our YouTube channel for Adobe Express tutorials, AI design tips, and live learning sessions for students & teachers.",
+    highlights: ["🎬 Quick Tutorials", "✨ AI Creativity Tips", "📡 Live Sessions"],
+    ctaLabel: "Subscribe on YouTube",
+    continueLabel: "Continue to Portal →",
+    navButtonLabel: "YouTube Tutorials",
+    navAlertText: "Subscribe on YouTube to explore Adobe Express independently.",
+  },
+
   student: {
     ...sample.student,
     home: {
@@ -427,10 +445,9 @@ export default {
         linkLabel: "Paste Your Activity 3: Animated Character Adobe Express Link *",
         linkPlaceholder: "https://new.express.adobe.com/...",
         demo: {
-          type: "image",
-          badge: "Demo Creation",
-          image: "assets/tenants/chinmaya-vidyalaya/activities/AnimateACharacter.jpeg",
-          imageAlt: "Animate a Character — Adobe Express demo creation",
+          type: "video",
+          badge: "Demo Video",
+          videoUrl: "assets/tenants/chinmaya-vidyalaya/activities/animateVideoA3.mp4",
           captionLabel: "Recording tip:",
           captionText:
             "Pick a character, record your chosen script under 30 seconds in your own voice, and speak slowly and clearly.",

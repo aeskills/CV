@@ -25,6 +25,66 @@ let drawerOpen = false;
 let drawerCleanup = null;
 let lastMenuTrigger = null;
 
+// In-memory YouTube navbar alert tooltip lifecycle (resets cleanly on every page reload):
+// "waiting" (promo modal open) -> "showing" (visible for 4s) -> "dismissed"
+const YT_TIP_DURATION_MS = 4000;
+let ytTipState = "waiting";
+let ytTipTimer = null;
+let ytTipShownAt = 0;
+let ytPromoListenerBound = false;
+
+function dismissYtNavbarTip(immediate = false) {
+  ytTipState = "dismissed";
+  if (ytTipTimer) {
+    clearTimeout(ytTipTimer);
+    ytTipTimer = null;
+  }
+  const tipEl = document.querySelector(".yt-nav-tip");
+  if (!tipEl) return;
+  if (immediate) {
+    tipEl.remove();
+    return;
+  }
+  tipEl.classList.add("is-hiding");
+  setTimeout(() => {
+    if (tipEl.parentNode) tipEl.remove();
+  }, 240);
+}
+
+function revealYtNavbarTip() {
+  if (ytTipState === "dismissed") return;
+  const tipEl = document.querySelector(".yt-nav-tip");
+  if (!tipEl) return;
+
+  if (ytTipState === "waiting") {
+    ytTipState = "showing";
+    ytTipShownAt = Date.now();
+  }
+
+  tipEl.hidden = false;
+  tipEl.classList.remove("is-hiding");
+
+  const elapsed = Date.now() - ytTipShownAt;
+  const remaining = Math.max(0, YT_TIP_DURATION_MS - elapsed);
+
+  if (ytTipTimer) clearTimeout(ytTipTimer);
+  if (remaining === 0) {
+    dismissYtNavbarTip(false);
+  } else {
+    ytTipTimer = setTimeout(() => dismissYtNavbarTip(false), remaining);
+  }
+}
+
+function bindYtPromoListener() {
+  if (ytPromoListenerBound) return;
+  ytPromoListenerBound = true;
+  window.addEventListener("cv:yt-promo-closed", () => {
+    if (ytTipState === "waiting") {
+      setTimeout(() => revealYtNavbarTip(), 120);
+    }
+  });
+}
+
 function buildSectionSwitch(config, activeSection, extraClass = "") {
   const sections = getEnabledSections(config);
   if (sections.length <= 1) return null;
@@ -210,13 +270,20 @@ export function renderNavbar(config, currentPath, activeSection) {
 
     const showHeaderLogo = brand.showHeaderLogo !== false && Boolean(brand.logo);
     const showDesktopNav = brand.showDesktopNav !== false;
+    const sectionHomeRoute = activeSection === "educator" ? "/educator" : "/student";
 
     const brandLink = el(
       "a",
       {
         className: "brand",
-        href: `#${homeRoute}`,
+        href: `#${sectionHomeRoute}`,
         "aria-label": `${brand.appName || "Education Portal"}, home`,
+        onClick: (e) => {
+          if (currentPath === sectionHomeRoute) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        },
       },
       [
         showHeaderLogo ? renderBrandLogo(brand, "brand-logo") : null,
@@ -245,6 +312,71 @@ export function renderNavbar(config, currentPath, activeSection) {
 
     const headerSwitch = buildSectionSwitch(config, activeSection, "header-switch");
 
+    // Optional YouTube Tutorials navbar pill + 4-second auto-dismissing alert tooltip
+    let ytNavWrap = null;
+    const ytPromo = config.youtubePromo;
+    if (ytPromo && ytPromo.enabled && ytPromo.showNavbarButton !== false) {
+      bindYtPromoListener();
+
+      const ytBtn = el(
+        "a",
+        {
+          className: "yt-nav-btn",
+          href: ytPromo.channelUrl || "https://www.youtube.com/@createjoyhappiness",
+          target: "_blank",
+          rel: "noopener noreferrer",
+          "aria-label": `${ytPromo.navButtonLabel || "YouTube Tutorials"} (opens in a new tab)`,
+          onClick: () => dismissYtNavbarTip(true),
+        },
+        [
+          el("span", {
+            className: "yt-nav-icon",
+            "aria-hidden": "true",
+            html: `<svg width="22" height="16" viewBox="0 0 24 17" fill="none"><rect width="24" height="17" rx="4.5" fill="#FF0000"/><path d="M9.6 4.8L16.1 8.5L9.6 12.2V4.8Z" fill="#FFFFFF"/></svg>`,
+          }),
+          el("span", { text: ytPromo.navButtonLabel || "YouTube Tutorials" }),
+        ]
+      );
+
+      const ytTip =
+        ytTipState !== "dismissed"
+          ? el(
+              "div",
+              {
+                className: "yt-nav-tip",
+                role: "note",
+                hidden: ytTipState === "waiting",
+              },
+              [
+                el("span", { className: "yt-nav-tip-arrow", "aria-hidden": "true" }),
+                el("span", { className: "yt-nav-tip-dot", "aria-hidden": "true" }),
+                el("span", {
+                  className: "yt-nav-tip-text",
+                  text:
+                    ytPromo.navAlertText ||
+                    "Subscribe on YouTube to explore Adobe Express independently.",
+                }),
+                el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "yt-nav-tip-close",
+                    "aria-label": "Dismiss YouTube tip",
+                    onClick: (e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      dismissYtNavbarTip(false);
+                    },
+                  },
+                  [icon("close", 13)]
+                ),
+              ]
+            )
+          : null;
+
+      ytNavWrap = el("div", { className: "yt-nav-wrap" }, [ytBtn, ytTip]);
+    }
+
     const menuBtn = el(
       "button",
       {
@@ -261,11 +393,16 @@ export function renderNavbar(config, currentPath, activeSection) {
       el("div", { className: "header-container" }, [
         brandLink,
         desktopNav,
-        el("div", { className: "header-right" }, [headerSwitch, menuBtn]),
+        el("div", { className: "header-right" }, [ytNavWrap, headerSwitch, menuBtn]),
       ]),
     ]);
 
     headerRoot.appendChild(header);
+
+    // If tooltip is currently mid-countdown across a Student <-> Educator switch, keep remaining timer synced
+    if (ytTipState === "showing") {
+      revealYtNavbarTip();
+    }
   }
 
   if (bottomNavRoot) {
