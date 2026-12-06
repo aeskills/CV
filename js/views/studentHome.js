@@ -108,8 +108,42 @@ export function renderStudentHome(config) {
     ]),
   ]);
 
+  const isSeamless = brand.heroVisualStyle === "seamless";
   const isPortrait = brand.heroVisualStyle === "portrait";
-  const rightCol = isPortrait
+  const rightCol = isSeamless
+    ? el("div", { className: "hero-visual-col hero-visual-col-seamless" }, [
+        el("div", { className: "hero-seamless-glow", "aria-hidden": "true" }),
+        brand.heroVisualAura
+          ? el("img", {
+              src: brand.heroVisualAura,
+              alt: "",
+              className: "hero-seamless-aura",
+              "aria-hidden": "true",
+              loading: "eager",
+            })
+          : null,
+        el("figure", { className: "hero-seamless-figure" }, [
+          el("div", { className: "hero-seamless-stage" }, [
+            el("img", {
+              src: brand.heroVisual,
+              alt: brand.heroVisualAlt || brand.regionName || "Banner portrait",
+              className: "hero-seamless-img",
+              loading: "eager",
+            }),
+          ]),
+          brand.heroVisualCaption || brand.heroVisualSubcaption
+            ? el("figcaption", { className: "hero-seamless-caption" }, [
+                brand.heroVisualCaption
+                  ? el("span", { className: "hero-portrait-name", text: brand.heroVisualCaption })
+                  : null,
+                brand.heroVisualSubcaption
+                  ? el("span", { className: "hero-portrait-sub", text: brand.heroVisualSubcaption })
+                  : null,
+              ])
+            : null,
+        ]),
+      ])
+    : isPortrait
     ? el("div", { className: "hero-visual-col" }, [
         el("div", { className: "hero-visual-glow", "aria-hidden": "true" }),
         el("figure", { className: "hero-portrait-card" }, [
