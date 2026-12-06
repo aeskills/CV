@@ -163,9 +163,21 @@ function applyTheme(config) {
   const root = document.documentElement;
   const theme = config.theme || {};
 
+  // Optional tenant-specific Google Fonts stylesheet
+  if (theme.googleFontsUrl) {
+    let fontLink = document.getElementById("tenant-google-fonts");
+    if (!fontLink) {
+      fontLink = document.createElement("link");
+      fontLink.id = "tenant-google-fonts";
+      fontLink.rel = "stylesheet";
+      document.head.appendChild(fontLink);
+    }
+    fontLink.href = String(theme.googleFontsUrl);
+  }
+
   for (const [key, value] of Object.entries(theme)) {
     if (value === null || value === undefined || value === "") continue;
-    if (key === "themeColor") continue;
+    if (key === "themeColor" || key === "googleFontsUrl") continue;
 
     const cssVar = key.startsWith("--") ? key : THEME_TOKEN_MAP[key];
     if (cssVar) {
@@ -183,6 +195,10 @@ function applyTheme(config) {
   if (theme.accent && !theme.accentHover && !theme["--color-accent-hover"]) {
     root.style.setProperty("--color-accent-hover", String(theme.accent));
   }
+
+  // Navbar display flags
+  root.dataset.hideDesktopNav = config.brand?.showDesktopNav === false ? "true" : "false";
+  root.dataset.hideHeaderLogo = config.brand?.showHeaderLogo === false ? "true" : "false";
 
   // Ambient backdrop image from tenant brand
   if (config.brand?.bgImage === "") {

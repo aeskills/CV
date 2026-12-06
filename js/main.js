@@ -33,8 +33,21 @@ async function bootstrap() {
 
 function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
-  const isLocalFile = window.location.protocol === "file:";
-  if (isLocalFile) return;
+  if (window.location.protocol === "file:") return;
+
+  const isLocalDev =
+    window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+
+  // Disable & clean up Service Worker caches on localhost so edits appear immediately
+  if (isLocalDev) {
+    navigator.serviceWorker.getRegistrations().then((regs) => {
+      regs.forEach((reg) => reg.unregister());
+    });
+    if ("caches" in window) {
+      caches.keys().then((keys) => keys.forEach((k) => caches.delete(k)));
+    }
+    return;
+  }
 
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((err) => {

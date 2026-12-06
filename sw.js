@@ -4,7 +4,7 @@
    any data/mock/credentials.json response.
    ========================================================================== */
 
-const CACHE_NAME = "ae-edu-shell-v2";
+const CACHE_NAME = "ae-edu-shell-v5";
 
 const APP_SHELL_URLS = [
   "./",
@@ -21,6 +21,8 @@ const APP_SHELL_URLS = [
   "./js/utils/icons.js",
   "./js/utils/brand.js",
   "./js/utils/clipboard.js",
+  "./js/utils/certificateGenerator.js",
+  "./js/services/submissionService.js",
   "./js/components/Navbar.js",
   "./js/components/Footer.js",
   "./js/components/Modal.js",
@@ -118,20 +120,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static app shell assets
+  // Network-first for app shell so fresh edits appear immediately; fallback to cache offline
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkFetch = fetch(request)
-        .then((response) => {
-          if (response && response.ok && response.type === "basic") {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
-    })
+    fetch(request, { cache: "no-cache" })
+      .then((response) => {
+        if (response && response.ok && response.type === "basic") {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request))
   );
 });

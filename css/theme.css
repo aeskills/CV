@@ -59,7 +59,26 @@
 
   /* ---- Ambient background image (customizable per tenant) --------------- */
   --site-bg-image: url('../assets/shared/ambient-bg.svg');
+  --site-bg-opacity: 0.38;
   --site-bg-tint: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(248, 250, 252, 0.6) 100%);
+
+  /* ---- Hero banner theme tokens ----------------------------------------- */
+  --hero-banner-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 250, 255, 0.92) 50%, rgba(255, 252, 250, 0.94) 100%);
+  --hero-banner-border: rgba(226, 232, 240, 0.9);
+  --hero-banner-hover-border: rgba(123, 47, 247, 0.35);
+  --hero-banner-shadow: 0 16px 36px -8px rgba(123, 47, 247, 0.07), 0 8px 20px -4px rgba(235, 16, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --hero-banner-hover-shadow: 0 25px 55px -10px rgba(123, 47, 247, 0.12), 0 12px 30px -5px rgba(235, 16, 0, 0.09), 0 2px 4px rgba(0, 0, 0, 0.05);
+  --hero-orb-1: var(--color-primary);
+  --hero-orb-2: #7b2ff7;
+  --hero-orb-3: #f59e0b;
+  --hero-sparkle-1: var(--color-primary);
+  --hero-sparkle-2: #7b2ff7;
+  --hero-sparkle-3: #f59e0b;
+  --hero-sparkle-4: #2563eb;
+  --hero-visual-glow: radial-gradient(circle, rgba(235, 16, 0, 0.2) 0%, rgba(168, 85, 247, 0.16) 45%, transparent 72%);
+  --hero-portrait-border: rgba(234, 88, 12, 0.24);
+  --hero-portrait-shadow: 0 18px 42px -10px rgba(234, 88, 12, 0.22), 0 8px 18px -4px rgba(15, 23, 42, 0.08);
+  --video-slot-bg: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
 
   /* ---- Gradients -------------------------------------------------------- */
   --gradient-hero-text: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, var(--color-primary) 80%, var(--color-primary-hover) 100%);
@@ -80,6 +99,7 @@
   /* ---- Typography ------------------------------------------------------- */
   --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-editorial: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --fw-regular: 400;
@@ -175,7 +195,19 @@
   --overlay-bg: rgba(15, 23, 42, 0.7);
   --overlay-blur: blur(16px);
   --header-bg: rgba(255, 255, 255, 0.88);
+  --header-border: rgba(203, 213, 225, 0.75);
   --header-blur: blur(28px) saturate(200%);
+  --footer-bg: rgba(255, 255, 255, 0.72);
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-hover-bg: var(--color-primary-hover);
+  --switch-active-bg: var(--color-primary);
+  --switch-border: rgba(203, 213, 225, 0.85);
+  --quick-icon-1-bg: var(--color-primary-light);
+  --quick-icon-1-color: var(--color-primary);
+  --quick-icon-2-bg: var(--color-accent-soft);
+  --quick-icon-2-color: var(--color-accent-ink);
+  --quick-icon-3-bg: rgba(2, 132, 199, 0.12);
+  --quick-icon-3-color: var(--color-teal);
   --focus-ring: 3px solid var(--color-primary);
 
   /* ---- Layers ----------------------------------------------------------- */

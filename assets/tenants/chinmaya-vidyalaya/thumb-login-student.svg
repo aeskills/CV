@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="cvStBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4e4"/>
+      <stop offset="52%" stop-color="#fffdf9"/>
+      <stop offset="100%" stop-color="#ffebd6"/>
+    </linearGradient>
+    <linearGradient id="cvStTitle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d93800"/>
+      <stop offset="60%" stop-color="#e85d04"/>
+      <stop offset="100%" stop-color="#f4a100"/>
+    </linearGradient>
+    <filter id="cvStSh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#7c2d12" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#cvStBg)"/>
+  <circle cx="95" cy="405" r="135" fill="#fed7aa" opacity="0.55"/>
+  <circle cx="725" cy="75" r="145" fill="#fde68a" opacity="0.45"/>
+
+  <!-- Left copy -->
+  <rect x="42" y="38" width="154" height="32" rx="16" fill="#ffffff" stroke="#fed7aa" stroke-width="1.5"/>
+  <circle cx="62" cy="54" r="6" fill="#e85d04"/>
+  <text x="78" y="59" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="800" fill="#2a1508">FOR STUDENTS</text>
+
+  <text x="42" y="126" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="40" font-weight="800" fill="#2a1508">How to Login</text>
+  <text x="42" y="174" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="40" font-weight="800" fill="url(#cvStTitle)">Adobe Express</text>
+  <text x="42" y="210" font-family="DM Sans, Inter, sans-serif" font-size="18" font-weight="600" fill="#593722">Fast login guide for beginners</text>
+
+  <!-- Numbered mini steps -->
+  <circle cx="56" cy="256" r="13" fill="#e85d04"/>
+  <text x="56" y="261" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="800" fill="#ffffff">1</text>
+  <text x="80" y="261" font-family="DM Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#2a1508">Get your Student ID &amp; Password</text>
+
+  <circle cx="56" cy="294" r="13" fill="#f48c06"/>
+  <text x="56" y="299" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="800" fill="#ffffff">2</text>
+  <text x="80" y="299" font-family="DM Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#2a1508">Open Adobe Express &amp; tap Sign in</text>
+
+  <circle cx="56" cy="332" r="13" fill="#c84300"/>
+  <text x="56" y="337" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="800" fill="#ffffff">3</text>
+  <text x="80" y="337" font-family="DM Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#2a1508">Choose School Account &amp; create!</text>
+
+  <rect x="42" y="374" width="332" height="36" rx="18" fill="#2a1508"/>
+  <text x="208" y="397" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fffdf9">Chinmaya Vidyalaya X Adobe Express for Education</text>
+
+  <!-- Right browser mockup card -->
+  <g filter="url(#cvStSh)" transform="rotate(2 582 225)">
+    <rect x="434" y="70" width="320" height="296" rx="20" fill="#ffffff" stroke="#f3d4b6" stroke-width="2"/>
+    <circle cx="458" cy="92" r="5" fill="#e85d04"/>
+    <circle cx="474" cy="92" r="5" fill="#f4a100"/>
+    <circle cx="490" cy="92" r="5" fill="#10b981"/>
+    <rect x="514" y="83" width="160" height="18" rx="9" fill="#faf3e8"/>
+    <text x="594" y="96" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#86634b">new.express.adobe.com</text>
+    <line x1="434" y1="112" x2="754" y2="112" stroke="#faf1e4" stroke-width="1.5"/>
+
+    <rect x="466" y="136" width="28" height="28" rx="8" fill="#e85d04"/>
+    <text x="480" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="900" fill="#ffffff">Ex</text>
+    <text x="504" y="156" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="800" fill="#2a1508">Sign in to Adobe Express</text>
+
+    <text x="466" y="190" font-family="DM Sans, Inter, sans-serif" font-size="10" font-weight="700" fill="#86634b">STUDENT EMAIL ID</text>
+    <rect x="466" y="198" width="256" height="36" rx="10" fill="#fffdf9" stroke="#e85d04" stroke-width="2"/>
+    <text x="480" y="221" font-family="ui-monospace, monospace" font-size="12.5" fill="#2a1508">student@chinmaya-edu.org</text>
+
+    <text x="466" y="256" font-family="DM Sans, Inter, sans-serif" font-size="10" font-weight="700" fill="#86634b">PASSWORD</text>
+    <rect x="466" y="264" width="256" height="36" rx="10" fill="#fcf8f2" stroke="#ecd7bd" stroke-width="1.5"/>
+    <text x="480" y="288" font-family="ui-monospace, monospace" font-size="15" fill="#593722">••••••••••</text>
+
+    <rect x="466" y="314" width="256" height="36" rx="18" fill="#e85d04"/>
+    <text x="594" y="337" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="800" fill="#ffffff">Continue to Adobe Express →</text>
+  </g>
+
+  <!-- Corner badge -->
+  <circle cx="716" cy="378" r="34" fill="#e85d04" stroke="#ffffff" stroke-width="3" stroke-dasharray="4 3"/>
+  <text x="716" y="375" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="900" fill="#ffffff">2 MIN</text>
+  <text x="716" y="390" text-anchor="middle" font-family="DM Sans, Inter, sans-serif" font-size="8.5" font-weight="700" fill="#ffedd5">QUICK GUIDE</text>
+</svg>

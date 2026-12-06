@@ -78,9 +78,10 @@ function openDrawer(config, currentPath, activeSection) {
     [icon("close", 22)]
   );
 
+  const showHeaderLogo = brand.showHeaderLogo !== false && Boolean(brand.logo);
   const drawerHeader = el("div", { className: "drawer-header" }, [
     el("div", { className: "drawer-brand" }, [
-      renderBrandLogo(brand, "brand-logo"),
+      showHeaderLogo ? renderBrandLogo(brand, "brand-logo") : null,
       renderBrandName(brand.appName, "drawer-brand-name"),
     ]),
     closeBtn,
@@ -207,6 +208,9 @@ export function renderNavbar(config, currentPath, activeSection) {
   if (headerRoot) {
     clear(headerRoot);
 
+    const showHeaderLogo = brand.showHeaderLogo !== false && Boolean(brand.logo);
+    const showDesktopNav = brand.showDesktopNav !== false;
+
     const brandLink = el(
       "a",
       {
@@ -214,26 +218,30 @@ export function renderNavbar(config, currentPath, activeSection) {
         href: `#${homeRoute}`,
         "aria-label": `${brand.appName || "Education Portal"}, home`,
       },
-      [renderBrandLogo(brand, "brand-logo"), renderBrandName(brand.appName, "brand-name")]
+      [
+        showHeaderLogo ? renderBrandLogo(brand, "brand-logo") : null,
+        renderBrandName(brand.appName, "brand-name"),
+      ]
     );
 
-    const desktopNav = navItems.length
-      ? el(
-          "nav",
-          {
-            className: "header-nav",
-            "aria-label": `${activeSection === "educator" ? "Educator" : "Student"} navigation`,
-          },
-          navItems.map((item) =>
-            el("a", {
-              className: "nav-link",
-              href: `#${item.path}`,
-              text: item.label,
-              "aria-current": currentPath === item.path ? "page" : undefined,
-            })
+    const desktopNav =
+      showDesktopNav && navItems.length
+        ? el(
+            "nav",
+            {
+              className: "header-nav",
+              "aria-label": `${activeSection === "educator" ? "Educator" : "Student"} navigation`,
+            },
+            navItems.map((item) =>
+              el("a", {
+                className: "nav-link",
+                href: `#${item.path}`,
+                text: item.label,
+                "aria-current": currentPath === item.path ? "page" : undefined,
+              })
+            )
           )
-        )
-      : null;
+        : null;
 
     const headerSwitch = buildSectionSwitch(config, activeSection, "header-switch");
 
@@ -264,14 +272,41 @@ export function renderNavbar(config, currentPath, activeSection) {
     clear(bottomNavRoot);
 
     const secHomePath = activeSection === "educator" ? "/educator" : "/student";
-    const tabs = [
-      { path: secHomePath, label: "Home", icon: "home" },
-      ...navItems.map((item) => ({
-        path: item.path,
-        label: item.shortLabel || item.label,
-        icon: item.icon,
-      })),
-    ];
+    const isStudentStream =
+      activeSection === "student" && Boolean(config.student?.home?.streamMode);
+    const isEducatorStream =
+      activeSection === "educator" && Boolean(config.educator?.home?.streamMode);
+    const isStream = isStudentStream || isEducatorStream;
+
+    const streamAnchorMap = isStudentStream
+      ? {
+          "/student": "student-top",
+          "/student/login": "student-how-to-login",
+          "/student/activities": "student-activities",
+          "/student/app": "download-app",
+        }
+      : {
+          "/educator": "educator-top",
+          "/educator/login": "cpd-certificate-guide",
+          "/educator/cpd": "cpd-portal-capsule",
+          "/educator/app": "download-app",
+        };
+
+    const tabs = isEducatorStream
+      ? [
+          { path: "/educator", label: "Top", icon: "home" },
+          { path: "/educator/login", label: "Guide", icon: "ribbon" },
+          { path: "/educator/cpd", label: "CPD", icon: "presentation" },
+          { path: "/educator/app", label: "Get App", icon: "smartphone" },
+        ]
+      : [
+          { path: secHomePath, label: isStudentStream ? "Top" : "Home", icon: "home" },
+          ...navItems.map((item) => ({
+            path: item.path,
+            label: item.shortLabel || item.label,
+            icon: item.icon,
+          })),
+        ];
 
     const bottomNav = el(
       "nav",
@@ -288,8 +323,22 @@ export function renderNavbar(config, currentPath, activeSection) {
               el(
                 "a",
                 {
-                  href: `#${tab.path}`,
+                  href: isStream ? `#${secHomePath}` : `#${tab.path}`,
                   "aria-current": currentPath === tab.path ? "page" : undefined,
+                  onClick: isStream
+                    ? (e) => {
+                        const targetId = streamAnchorMap[tab.path];
+                        const targetEl = targetId ? document.getElementById(targetId) : null;
+                        if (targetEl) {
+                          e.preventDefault();
+                          if (tab.path === secHomePath) {
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          } else {
+                            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                          }
+                        }
+                      }
+                    : undefined,
                 },
                 [
                   el("span", { className: "tab-icon", "aria-hidden": "true" }, [icon(tab.icon, 20)]),

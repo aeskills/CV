@@ -93,7 +93,7 @@ function buildQrTile({ label, imgSrc, platformIcon, storeLabel, storeUrl }) {
 /**
  * Render the shared AppDownload section for a given audience ("student" | "educator").
  */
-export function renderAppDownload({ data = {}, video = null, audience = "student" } = {}) {
+export function renderAppDownload({ data = {}, video = null, audience = "student", compact = false } = {}) {
   const safePlay = sanitizeUrl(data.playStoreUrl, "");
   const safeApple = sanitizeUrl(data.appStoreUrl, "");
 
@@ -142,10 +142,11 @@ export function renderAppDownload({ data = {}, video = null, audience = "student
     );
   }
 
-  // Login help card (opens modal with VideoPlayer)
+  // Login help card (hidden in compact stream mode or when loginHelpText is empty)
   const loginHelpModalSource = data.loginHelpVideo || video;
-  const helpCard = data.loginHelpText
-    ? el("div", { className: "help-card" }, [
+  const helpCard =
+    !compact && data.loginHelpText
+      ? el("div", { className: "help-card" }, [
         el("span", { className: "help-card-icon", "aria-hidden": "true" }, [icon("helpCircle", 22)]),
         el("div", { className: "help-card-text" }, [
           el("h3", {
@@ -186,7 +187,7 @@ export function renderAppDownload({ data = {}, video = null, audience = "student
     data.badge
       ? el("span", { className: "hero-badge" }, [icon("sparkles", 15), data.badge])
       : null,
-    el("h1", {
+    el(compact ? "h2" : "h1", {
       className: "page-title app-download-title",
       text: data.heading || "Download Adobe Express",
     }),

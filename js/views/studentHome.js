@@ -1,11 +1,16 @@
 /**
  * Student Home View (#/student)
- * Radiant hero banner matching the reference design + dynamic quick-action cards
- * that automatically adapt to enabled Student nav items.
+ * - Standard mode: Radiant hero banner + dynamic 3-step quick-action cards
+ * - Stream mode (`student.home.streamMode === true`):
+ *     Hero Banner -> How to Login (video + Adobe Express CTA) ->
+ *     Student Activities Studio -> Download the App card (continuous single-page flow)
  */
 import { el, sanitizeUrl } from "../utils/dom.js";
 import { icon } from "../utils/icons.js";
 import { getEnabledNavItems } from "../config-loader.js";
+import { renderVideoPlayer } from "../components/VideoPlayer.js";
+import { renderStudentActivities } from "./studentActivities.js";
+import { renderAppDownload } from "../components/AppDownload.js";
 
 const CARD_ACCENTS = {
   login: "accent-red",
@@ -13,27 +18,42 @@ const CARD_ACCENTS = {
   app: "accent-teal",
 };
 
+function scrollToSection(id) {
+  const target = document.getElementById(id);
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 export function renderStudentHome(config) {
   const brand = config.brand || {};
   const copy = config.student?.home || {};
+  const loginCopy = config.student?.login || {};
   const navItems = getEnabledNavItems(config, "student");
   const navMap = Object.fromEntries(navItems.map((i) => [i.key, i]));
+  const isStreamMode = Boolean(copy.streamMode);
 
-  // Hero primary & secondary buttons adapt to enabled routes
+  // Hero primary & optional secondary buttons
   const heroActionNodes = [];
-  if (navMap.activities) {
+  if (navMap.activities || isStreamMode) {
     heroActionNodes.push(
       el(
         "a",
         {
           className: "btn btn-primary btn-pill hero-action-btn",
-          href: `#${navMap.activities.path}`,
+          href: isStreamMode ? "#/student" : `#${navMap.activities.path}`,
+          onClick: isStreamMode
+            ? (e) => {
+                e.preventDefault();
+                scrollToSection("student-activities");
+              }
+            : undefined,
         },
-        [icon("ribbon", 18), copy.primaryCtaLabel || navMap.activities.label]
+        [icon("ribbon", 18), copy.primaryCtaLabel || navMap.activities?.label || "Student Activities"]
       )
     );
   }
-  if (navMap.login) {
+  if (!isStreamMode && copy.showSecondaryCta !== false && navMap.login) {
     heroActionNodes.push(
       el(
         "a",
@@ -88,36 +108,63 @@ export function renderStudentHome(config) {
     ]),
   ]);
 
-  const rightCol = el("div", { className: "hero-visual-col", "aria-hidden": "true" }, [
-    el("div", { className: "hero-visual-glow" }),
-    el("div", { className: "hero-visual-frame" }, [
-      brand.heroVisual
-        ? el("img", {
-            src: brand.heroVisual,
-            alt: "",
-            className: "hero-visual-img",
-            loading: "eager",
-          })
-        : null,
-    ]),
-    el("div", { className: "hero-visual-pill" }, [
-      el("span", { className: "hero-pill-dot" }),
-      el("span", {
-        className: "hero-pill-region",
-        text: String(brand.regionName || "EDUCATION").toUpperCase(),
-      }),
-      el("span", { className: "hero-pill-sep", text: "•" }),
-      el("span", {
-        className: "hero-pill-tag",
-        text: String(brand.regionBadgeMeta || "ADOBE EXPRESS").toUpperCase(),
-      }),
-    ]),
-  ]);
+  const isPortrait = brand.heroVisualStyle === "portrait";
+  const rightCol = isPortrait
+    ? el("div", { className: "hero-visual-col" }, [
+        el("div", { className: "hero-visual-glow", "aria-hidden": "true" }),
+        el("figure", { className: "hero-portrait-card" }, [
+          el("div", { className: "hero-portrait-wrap" }, [
+            el("img", {
+              src: brand.heroVisual,
+              alt: brand.heroVisualAlt || brand.regionName || "Banner portrait",
+              className: "hero-portrait-img",
+              loading: "eager",
+            }),
+            el("div", { className: "hero-portrait-sheen", "aria-hidden": "true" }),
+          ]),
+          brand.heroVisualCaption || brand.heroVisualSubcaption
+            ? el("figcaption", { className: "hero-portrait-caption" }, [
+                brand.heroVisualCaption
+                  ? el("span", { className: "hero-portrait-name", text: brand.heroVisualCaption })
+                  : null,
+                brand.heroVisualSubcaption
+                  ? el("span", { className: "hero-portrait-sub", text: brand.heroVisualSubcaption })
+                  : null,
+              ])
+            : null,
+        ]),
+      ])
+    : el("div", { className: "hero-visual-col", "aria-hidden": "true" }, [
+        el("div", { className: "hero-visual-glow" }),
+        el("div", { className: "hero-visual-frame" }, [
+          brand.heroVisual
+            ? el("img", {
+                src: brand.heroVisual,
+                alt: "",
+                className: "hero-visual-img",
+                loading: "eager",
+              })
+            : null,
+        ]),
+        el("div", { className: "hero-visual-pill" }, [
+          el("span", { className: "hero-pill-dot" }),
+          el("span", {
+            className: "hero-pill-region",
+            text: String(brand.regionName || "EDUCATION").toUpperCase(),
+          }),
+          el("span", { className: "hero-pill-sep", text: "•" }),
+          el("span", {
+            className: "hero-pill-tag",
+            text: String(brand.regionBadgeMeta || "ADOBE EXPRESS").toUpperCase(),
+          }),
+        ]),
+      ]);
 
   const heroSection = el(
     "section",
     {
       className: "hero-banner",
+      id: "student-top",
       "aria-label": `Welcome to ${brand.appName || "the student portal"}`,
     },
     [
@@ -136,9 +183,80 @@ export function renderStudentHome(config) {
     ]
   );
 
-  // Quick Action Cards adapting automatically to enabled nav items
+  // Continuous single-page Student Stream mode (Hero -> How to Login -> Activities Studio -> Download App)
+  if (isStreamMode) {
+    const howToLoginSection = el(
+      "section",
+      { className: "section-block", id: "student-how-to-login", "aria-labelledby": "home-how-to-login-title" },
+      [
+        el("div", { className: "section-heading-center" }, [
+          el("span", { className: "hero-badge", text: loginCopy.badge || "Step-by-Step Guide" }),
+          el("h2", {
+            id: "home-how-to-login-title",
+            className: "page-title",
+            style: "font-size: clamp(1.9rem, 3.2vw, 2.5rem);",
+            text: loginCopy.heading || "How to Login",
+          }),
+        ]),
+        el("div", { className: "feature-split-card" }, [
+          el("div", {}, [
+            renderVideoPlayer(config.videos?.studentLogin, {
+              fallbackTitle: "Fast Adobe Express Login Guide for Beginners",
+              fallbackSubtitle: "Watch this walkthrough to sign in using your school Student ID.",
+            }),
+          ]),
+          el("div", { className: "feature-split-copy" }, [
+            el("h3", {
+              className: "feature-split-lead",
+              text:
+                loginCopy.videoHeading ||
+                "Sign in to Adobe Express in under two minutes using your school Student ID.",
+            }),
+            el("p", {
+              className: "feature-split-body",
+              text:
+                loginCopy.videoDescription ||
+                "Watch this quick walkthrough for beginners to see how to sign in to Adobe Express on your school computer, Chromebook, tablet, or phone. Get your Adobe Express official Student ID and password from your School Teacher.",
+            }),
+            el("div", { className: "feature-split-actions" }, [
+              el(
+                "a",
+                {
+                  className: "btn btn-primary btn-pill",
+                  href: expressUrl,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                },
+                [loginCopy.loginCtaLabel || "Go to Adobe Express Login", icon("externalLink", 16)]
+              ),
+            ]),
+          ]),
+        ]),
+      ]
+    );
+
+    const activitiesBlock = renderStudentActivities(config)?.node || null;
+
+    const appSection = renderAppDownload({
+      data: config.appDownload?.student || {},
+      video: null, // Clean compact card matching Image 4
+      audience: "student",
+      compact: true,
+    });
+
+    return {
+      node: el("div", { className: "student-stream-root" }, [
+        heroSection,
+        howToLoginSection,
+        el("div", { className: "section-block" }, [activitiesBlock]),
+        appSection,
+      ]),
+    };
+  }
+
+  // Standard multi-page template mode: Quick Action Cards
   let cardsSection = null;
-  if (navItems.length > 0) {
+  if (navItems.length > 0 && copy.showQuickCards !== false) {
     const gridClass =
       navItems.length === 1
         ? "cards-grid-1"

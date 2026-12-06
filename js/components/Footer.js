@@ -41,10 +41,26 @@ export function renderFooter(config) {
     );
   }
 
+  // Single-line minimal brand-only footer mode
+  if (brand.footerMinimalTitleOnly) {
+    const footer = el("footer", { className: "minimal-footer minimal-footer-compact" }, [
+      el("div", { className: "minimal-footer-content" }, [
+        el("div", { className: "minimal-footer-brand" }, [
+          renderBrandName(brand.appName, "footer-brand-name"),
+        ]),
+      ]),
+    ]);
+    root.appendChild(footer);
+    return;
+  }
+
+  const showFooterLogo =
+    brand.showFooterLogo !== false && brand.showHeaderLogo !== false && Boolean(brand.logo);
+
   const footer = el("footer", { className: "minimal-footer" }, [
     el("div", { className: "minimal-footer-content" }, [
       el("div", { className: "minimal-footer-brand" }, [
-        renderBrandLogo(brand, "brand-logo"),
+        showFooterLogo ? renderBrandLogo(brand, "brand-logo") : null,
         renderBrandName(brand.appName, "footer-brand-name"),
       ]),
       brand.tagline ? el("p", { className: "footer-note", text: brand.tagline }) : null,

@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#ffffff",
-  "background_color": "#f8fafc",
+  "theme_color": "#fcf8f2",
+  "background_color": "#fcf8f2",
   "icons": [
     {
       "src": "assets/tenants/chinmaya-vidyalaya/favicon.svg",
