@@ -91,7 +91,8 @@ export async function loadTenantConfig() {
     loadedModule = sampleConfig;
   } else {
     try {
-      const mod = await import(`../config/tenants/${requested}.js`);
+      const cacheTag = "20261207a";
+      const mod = await import(`../config/tenants/${requested}.js?v=${cacheTag}`);
       loadedModule = mod.default || mod.tenantConfig || mod;
       resolvedSlug = requested;
     } catch (err) {

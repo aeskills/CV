@@ -387,8 +387,8 @@ function renderActivitiesStudio(config) {
       certPrefix: studio.certPrefix || "CV-AE",
     });
 
-    // 4. Record submission to Google Sheet endpoint (non-blocking)
-    recordActivitySubmission(studio.submissionEndpoint, {
+    // 4. Record submission to Google Sheet endpoint (non-blocking; awaited before marking downloaded)
+    const submitPromise = recordActivitySubmission(studio.submissionEndpoint, {
       certId: cert.certId,
       studentName: details.studentName,
       schoolName: details.schoolName,
@@ -400,15 +400,23 @@ function renderActivitiesStudio(config) {
     });
 
     // 5. Open Certificate Preview & Download Modal (matching official Certificate template)
+    let downloadMarked = false;
     const downloadBtn = el(
       "a",
       {
         className: "btn btn-primary btn-pill cert-download-btn",
         href: cert.dataUrl,
         download: cert.fileName,
-        onClick: () => {
+        onClick: async () => {
           showToast("Certificate downloaded! Great job!");
-          recordCertificateDownload(studio.submissionEndpoint, {
+          if (downloadMarked) return;
+          downloadMarked = true;
+          try {
+            await submitPromise;
+          } catch {
+            // Continue attempting download tracking even if submit promise failed
+          }
+          await recordCertificateDownload(studio.submissionEndpoint, {
             certId: cert.certId,
             studentName: details.studentName,
             schoolName: details.schoolName,

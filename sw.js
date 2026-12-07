@@ -4,7 +4,7 @@
    any data/mock/credentials.json response.
    ========================================================================== */
 
-const CACHE_NAME = "ae-edu-shell-v12";
+const CACHE_NAME = "ae-edu-shell-v13";
 
 const APP_SHELL_URLS = [
   "./",
@@ -114,10 +114,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for tenant configs so config updates appear immediately
+  // Network-first (bypassing HTTP cache) for tenant configs so config updates appear immediately
   if (url.pathname.includes("/config/")) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-cache" })
         .then((response) => response)
         .catch(() => caches.match(request))
     );
