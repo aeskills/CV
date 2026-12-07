@@ -671,10 +671,10 @@
 }
 .qr-img-wrap {
   width: 100%;
-  max-width: 145px;
+  max-width: 160px;
   aspect-ratio: 1;
   background: #ffffff;
-  padding: 0.25rem;
+  padding: 0.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -687,6 +687,8 @@
   max-width: 100%;
   object-fit: contain;
   display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
 }
 .qr-label {
   display: inline-flex;
@@ -699,8 +701,8 @@
 }
 .qr-zoom {
   position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
+  top: 0.42rem;
+  right: 0.42rem;
   color: var(--color-text-muted);
   opacity: 0.65;
 }
@@ -752,6 +754,8 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
 }
 .qr-large-caption {
   font-size: var(--fs-md);

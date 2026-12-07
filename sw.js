@@ -4,7 +4,7 @@
    any data/mock/credentials.json response.
    ========================================================================== */
 
-const CACHE_NAME = "ae-edu-shell-v10";
+const CACHE_NAME = "ae-edu-shell-v11";
 
 const APP_SHELL_URLS = [
   "./",
@@ -46,8 +46,8 @@ const APP_SHELL_URLS = [
   "./js/views/educatorCpd.js",
   "./js/views/notFound.js",
   "./assets/shared/ambient-bg.svg",
-  "./assets/shared/qr-android.svg",
-  "./assets/shared/qr-ios.svg"
+  "./assets/shared/qr-android.png",
+  "./assets/shared/qr-ios.png"
 ];
 
 /**
