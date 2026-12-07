@@ -13,6 +13,7 @@ export async function recordActivitySubmission(endpoint, payload) {
     await fetch(url, {
       method: "POST",
       mode: "no-cors",
+      keepalive: true,
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         action: "submit",
@@ -35,6 +36,7 @@ export async function recordCertificateDownload(endpoint, { certId, studentName,
     await fetch(url, {
       method: "POST",
       mode: "no-cors",
+      keepalive: true,
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         action: "markDownloaded",

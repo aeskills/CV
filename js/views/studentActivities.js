@@ -387,7 +387,7 @@ function renderActivitiesStudio(config) {
       certPrefix: studio.certPrefix || "CV-AE",
     });
 
-    // 4. Record submission to optional Google Sheet endpoint (non-blocking)
+    // 4. Record submission to Google Sheet endpoint (non-blocking)
     recordActivitySubmission(studio.submissionEndpoint, {
       certId: cert.certId,
       studentName: details.studentName,
@@ -395,6 +395,7 @@ function renderActivitiesStudio(config) {
       grade: details.grade,
       section: details.section,
       ...links,
+      agreedForCertificate: consentCheckbox.checked ? "Yes" : "No",
       certificateDownloaded: "No",
     });
 

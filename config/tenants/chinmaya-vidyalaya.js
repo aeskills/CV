@@ -288,7 +288,8 @@ export default {
     certificateSubtitle:
       "has successfully completed all three Adobe Express for Education creative activities — Make a Comic Strip, Generate an Image, and Animate a Character.",
     certPrefix: "CV-AE",
-    submissionEndpoint: "", // Optional Google Apps Script Web App URL to log submissions & certificate downloads
+    submissionEndpoint:
+      "https://script.google.com/macros/s/AKfycbydrxZBctbz7QS7Rxcs6tatRYoiD2aPnANMRngLX0OcJRPsiurdLT5ll8z4wgt-ywnM/exec",
 
     activities: [
       {
