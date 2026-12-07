@@ -80,7 +80,15 @@ export function mountYoutubePromo(config) {
       href: subscribeUrl,
       target: "_blank",
       rel: "noopener noreferrer",
-      onClick: closePromo,
+      onClick: () => {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "youtube_subscribe_click", {
+            source: "promo_modal",
+            channel: promo.channelHandle || "@createjoyhappiness",
+          });
+        }
+        closePromo();
+      },
     },
     [
       el("span", {

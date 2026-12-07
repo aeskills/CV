@@ -523,6 +523,13 @@ function setupStudentSection(states) {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "student_credentials_download", {
+          state: selectedStateName,
+          school_name: selectedSchool.name,
+          student_count: selectedSchool.studentCount,
+        });
+      }
       showToast(
         `Downloaded credentials for ${selectedSchool.name} (${formatNumber(selectedSchool.studentCount)} students)!`,
         "success"
@@ -676,6 +683,13 @@ function setupTeacherSection(states) {
       if (!teacher) {
         showError(`Teacher ${num} was not found for ${selectedSchool.name}.`);
         return;
+      }
+
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "teacher_credentials_lookup", {
+          state: selectedStateName,
+          school_name: selectedSchool.name,
+        });
       }
 
       openTeacherCredentialsModal({

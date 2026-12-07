@@ -4,7 +4,7 @@
    any data/mock/credentials.json response.
    ========================================================================== */
 
-const CACHE_NAME = "ae-edu-shell-v13";
+const CACHE_NAME = "ae-edu-shell-v14";
 
 const APP_SHELL_URLS = [
   "./",

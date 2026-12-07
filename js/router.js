@@ -180,11 +180,13 @@ export function createRouter(config) {
     // Scroll to top on navigation
     window.scrollTo({ top: 0, behavior: "instant" });
 
-    // Optional GA4 page_view on SPA navigation
+    // GA4 page_view on initial load and SPA navigation
     if (typeof window.gtag === "function" && config.analytics?.ga4MeasurementId) {
       window.gtag("event", "page_view", {
         page_title: document.title,
-        page_path: `#${path}`,
+        page_location: window.location.href,
+        page_path: `${window.location.pathname}#${path}`,
+        portal_section: section,
       });
     }
   }

@@ -376,7 +376,15 @@ export function renderNavbar(config, currentPath, activeSection) {
           target: "_blank",
           rel: "noopener noreferrer",
           "aria-label": `${ytPromo.navButtonLabel || "YouTube Tutorials"} (opens in a new tab)`,
-          onClick: () => dismissYtNavbarTip(true),
+          onClick: () => {
+            if (typeof window.gtag === "function") {
+              window.gtag("event", "youtube_tutorials_click", {
+                source: "navbar",
+                portal_section: activeSection,
+              });
+            }
+            dismissYtNavbarTip(true);
+          },
         },
         [
           el("span", {

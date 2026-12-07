@@ -388,6 +388,13 @@ function renderActivitiesStudio(config) {
     });
 
     // 4. Record submission to Google Sheet endpoint (non-blocking; awaited before marking downloaded)
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "activity_submit", {
+        event_category: "student_activities",
+        grade: details.grade,
+        portal_section: "student",
+      });
+    }
     const submitPromise = recordActivitySubmission(studio.submissionEndpoint, {
       certId: cert.certId,
       studentName: details.studentName,
@@ -411,6 +418,13 @@ function renderActivitiesStudio(config) {
           showToast("Certificate downloaded! Great job!");
           if (downloadMarked) return;
           downloadMarked = true;
+          if (typeof window.gtag === "function") {
+            window.gtag("event", "certificate_download", {
+              event_category: "student_activities",
+              grade: details.grade,
+              portal_section: "student",
+            });
+          }
           try {
             await submitPromise;
           } catch {

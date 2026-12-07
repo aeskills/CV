@@ -182,6 +182,10 @@ export default {
     enabled: false,
   },
 
+  analytics: {
+    ga4MeasurementId: "G-6WZ4L654EF",
+  },
+
   youtubePromo: {
     enabled: true,
     showNavbarButton: true,

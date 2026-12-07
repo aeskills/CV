@@ -42,19 +42,14 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/app.css">
 
-  <!--
-    Google Analytics 4 (GA4) Placeholder
-    Leave commented here — set `analytics.ga4MeasurementId` in your tenant config
-    (/config/tenants/<slug>.js) to inject GA4 automatically at runtime.
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-  -->
+  <!-- Google tag (gtag.js) — GA4 (send_page_view handled cleanly per route by js/router.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6WZ4L654EF" data-ga4-id="G-6WZ4L654EF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6WZ4L654EF', { send_page_view: false });
+  </script>
 
   <link rel="modulepreload" href="config/active.js">
   <link rel="modulepreload" href="js/config-loader.js">
