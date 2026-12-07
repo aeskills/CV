@@ -14,7 +14,23 @@ export function renderBrandName(appName, className = "brand-name") {
   const raw = String(appName || "Education Portal");
   const container = el("span", { className });
 
-  // Split around " for Education" (or last two words if long) for graceful <=480px wrapping
+  // Prefer splitting right after " X " so tablet/mobile renders 2 balanced lines:
+  //   Line 1: "<Institution> X"
+  //   Line 2: "Adobe Express for Education"
+  // Fall back to splitting around " for " when no " X " separator exists.
+  const xMatch = raw.match(/^(.+?)\s+(X)\s+(.+)$/i);
+  if (xMatch) {
+    const line1 = el("span", { className: "brand-line1" }, [
+      document.createTextNode(`${xMatch[1]} `),
+      el("span", { className: "brand-x", text: xMatch[2].toUpperCase() }),
+    ]);
+    const line2 = el("span", { className: "brand-line2", text: xMatch[3] });
+    container.appendChild(line1);
+    container.appendChild(document.createTextNode(" "));
+    container.appendChild(line2);
+    return container;
+  }
+
   const forIdx = raw.toLowerCase().indexOf(" for ");
   const line1Text = forIdx > 0 ? raw.slice(0, forIdx) : raw;
   const line2Text = forIdx > 0 ? raw.slice(forIdx + 1) : "";

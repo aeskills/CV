@@ -277,7 +277,7 @@ function applyDynamicManifest(config) {
   const baseHref = new URL("./", window.location.href).href;
   const iconHref = brand.favicon
     ? new URL(brand.favicon, baseHref).href
-    : new URL("assets/tenants/sample/favicon.svg", baseHref).href;
+    : new URL("assets/tenants/chinmaya-vidyalaya/favicon.svg", baseHref).href;
   const isSvg = iconHref.toLowerCase().endsWith(".svg");
   const startRoute = getFirstEnabledRoute(config);
 

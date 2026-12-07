@@ -7,7 +7,7 @@
  */
 import { el, sanitizeUrl } from "../utils/dom.js";
 import { icon } from "../utils/icons.js";
-import { getEnabledNavItems } from "../config-loader.js";
+import { getEnabledNavItems, getEnabledSections } from "../config-loader.js";
 import { renderVideoPlayer } from "../components/VideoPlayer.js";
 import { renderStudentActivities } from "./studentActivities.js";
 import { renderAppDownload } from "../components/AppDownload.js";
@@ -17,6 +17,30 @@ const CARD_ACCENTS = {
   activities: "accent-indigo",
   app: "accent-teal",
 };
+
+function buildMobileRoleBar(config, activeSection) {
+  const sections = getEnabledSections(config);
+  if (sections.length <= 1) return null;
+  return el("div", { className: "mobile-role-bar" }, [
+    el(
+      "nav",
+      {
+        className: "section-switch mobile-role-switch",
+        "aria-label": "Choose Student or Educator",
+      },
+      sections.map((sec) =>
+        el(
+          "a",
+          {
+            href: `#${sec.homePath}`,
+            "aria-current": activeSection === sec.key ? "true" : undefined,
+          },
+          [icon(sec.icon, 16), sec.label]
+        )
+      )
+    ),
+  ]);
+}
 
 function scrollToSection(id) {
   const target = document.getElementById(id);
@@ -108,9 +132,19 @@ export function renderStudentHome(config) {
     ]),
   ]);
 
+  const isBackdrop = brand.heroVisualStyle === "backdrop" && Boolean(brand.heroVisual);
   const isSeamless = brand.heroVisualStyle === "seamless";
   const isPortrait = brand.heroVisualStyle === "portrait";
-  const rightCol = isSeamless
+  const rightCol = isBackdrop
+    ? el("div", { className: "hero-backdrop-spacer" }, [
+        el("img", {
+          src: brand.heroVisualMobile || brand.heroVisual,
+          alt: brand.heroVisualAlt || brand.appName || "Portal banner illustration",
+          className: "hero-backdrop-mobile-img",
+          loading: "eager",
+        }),
+      ])
+    : isSeamless
     ? el("div", { className: "hero-visual-col hero-visual-col-seamless" }, [
         el("div", { className: "hero-seamless-glow", "aria-hidden": "true" }),
         brand.heroVisualAura
@@ -197,27 +231,41 @@ export function renderStudentHome(config) {
   const heroSection = el(
     "section",
     {
-      className: "hero-banner",
+      className: isBackdrop ? "hero-banner has-backdrop" : "hero-banner",
       id: "student-top",
       "aria-label": `Welcome to ${brand.appName || "the student portal"}`,
     },
-    [
-      el("div", { className: "hero-aurora-bg", "aria-hidden": "true" }, [
-        el("span", { className: "aurora-orb aurora-orb-1" }),
-        el("span", { className: "aurora-orb aurora-orb-2" }),
-        el("span", { className: "aurora-orb aurora-orb-3" }),
-      ]),
-      el("div", { className: "hero-sparkles-container", "aria-hidden": "true" }, [
-        el("span", { className: "hero-sparkle sparkle-1", text: "✦" }),
-        el("span", { className: "hero-sparkle sparkle-2", text: "✧" }),
-        el("span", { className: "hero-sparkle sparkle-3", text: "✦" }),
-        el("span", { className: "hero-sparkle sparkle-4", text: "✧" }),
-      ]),
-      el("div", { className: "hero-banner-container" }, [leftCol, rightCol]),
-    ]
+    isBackdrop
+      ? [
+          el("div", { className: "hero-backdrop-layer", "aria-hidden": "true" }, [
+            el("img", {
+              src: brand.heroVisual,
+              alt: "",
+              className: "hero-backdrop-img",
+              loading: "eager",
+            }),
+          ]),
+          el("div", { className: "hero-banner-container" }, [leftCol, rightCol]),
+        ]
+      : [
+          el("div", { className: "hero-aurora-bg", "aria-hidden": "true" }, [
+            el("span", { className: "aurora-orb aurora-orb-1" }),
+            el("span", { className: "aurora-orb aurora-orb-2" }),
+            el("span", { className: "aurora-orb aurora-orb-3" }),
+          ]),
+          el("div", { className: "hero-sparkles-container", "aria-hidden": "true" }, [
+            el("span", { className: "hero-sparkle sparkle-1", text: "✦" }),
+            el("span", { className: "hero-sparkle sparkle-2", text: "✧" }),
+            el("span", { className: "hero-sparkle sparkle-3", text: "✦" }),
+            el("span", { className: "hero-sparkle sparkle-4", text: "✧" }),
+          ]),
+          el("div", { className: "hero-banner-container" }, [leftCol, rightCol]),
+        ]
   );
 
   // Continuous single-page Student Stream mode (Hero -> How to Login -> Activities Studio -> Download App)
+  const mobileRoleBar = buildMobileRoleBar(config, "student");
+
   if (isStreamMode) {
     const howToLoginSection = el(
       "section",
@@ -228,7 +276,7 @@ export function renderStudentHome(config) {
           el("h2", {
             id: "home-how-to-login-title",
             className: "page-title",
-            style: "font-size: clamp(1.9rem, 3.2vw, 2.5rem);",
+            style: "font-size: clamp(1.68rem, 4vw, 2.5rem);",
             text: loginCopy.heading || "How to Login",
           }),
         ]),
@@ -280,6 +328,7 @@ export function renderStudentHome(config) {
 
     return {
       node: el("div", { className: "student-stream-root" }, [
+        mobileRoleBar,
         heroSection,
         howToLoginSection,
         el("div", { className: "section-block" }, [activitiesBlock]),

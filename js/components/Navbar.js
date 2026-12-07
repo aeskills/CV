@@ -151,22 +151,47 @@ function openDrawer(config, currentPath, activeSection) {
   const drawerSwitch = buildSectionSwitch(config, activeSection, "drawer-switch");
   if (drawerSwitch) drawerBodyChildren.push(drawerSwitch);
 
+  const studentStreamAnchorMap = {
+    "/student": "student-top",
+    "/student/login": "student-how-to-login",
+    "/student/activities": "student-activities",
+    "/student/app": "download-app",
+  };
+  const educatorStreamAnchorMap = {
+    "/educator": "educator-top",
+    "/educator/login": "cpd-certificate-guide",
+    "/educator/cpd": "cpd-portal-capsule",
+    "/educator/app": "download-app",
+  };
+
   enabledSections.forEach((sec) => {
+    const isSecEducatorStream = sec.key === "educator" && Boolean(config.educator?.home?.streamMode);
+    const isSecStudentStream = sec.key === "student" && Boolean(config.student?.home?.streamMode);
+    const isSecStream = isSecEducatorStream || isSecStudentStream;
+    const anchorMap = isSecEducatorStream ? educatorStreamAnchorMap : studentStreamAnchorMap;
+
     const navItems = getEnabledNavItems(config, sec.key);
     const homeLabel = sec.key === "student"
       ? config.student?.home?.pageTitle || "Student Home"
       : config.educator?.home?.pageTitle || "Educator Home";
 
-    const links = [
-      { path: sec.homePath, label: homeLabel, icon: "home" },
-      ...navItems,
-    ];
+    const links = isSecEducatorStream
+      ? [
+          { path: "/educator", label: homeLabel, icon: "home" },
+          { path: "/educator/login", label: "CPD Certificate Guide", icon: "ribbon" },
+          { path: "/educator/cpd", label: "Teacher CPD Portal", icon: "presentation" },
+          { path: "/educator/app", label: "Download the App", icon: "smartphone" },
+        ]
+      : [
+          { path: sec.homePath, label: homeLabel, icon: "home" },
+          ...navItems,
+        ];
 
     drawerBodyChildren.push(
       el("div", { className: "drawer-group" }, [
         el("div", {
           className: "drawer-group-title",
-          text: sec.key === "student" ? `For ${sec.label}s` : `For ${sec.label}s`,
+          text: `For ${sec.label}s`,
         }),
         el(
           "ul",
@@ -177,9 +202,34 @@ function openDrawer(config, currentPath, activeSection) {
                 "a",
                 {
                   className: "drawer-link",
-                  href: `#${item.path}`,
+                  href: isSecStream ? `#${sec.homePath}` : `#${item.path}`,
                   "aria-current": currentPath === item.path ? "page" : undefined,
-                  onClick: () => closeDrawer(),
+                  onClick: (e) => {
+                    closeDrawer();
+                    if (isSecStream && activeSection === sec.key) {
+                      const targetId = anchorMap[item.path];
+                      const targetEl = targetId ? document.getElementById(targetId) : null;
+                      if (targetEl) {
+                        e.preventDefault();
+                        setTimeout(() => {
+                          if (item.path === sec.homePath) {
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          } else {
+                            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                          }
+                        }, 180);
+                      }
+                    } else if (isSecStream && item.path !== sec.homePath) {
+                      // Cross-section jump in stream mode: switch section then scroll once mounted
+                      const targetId = anchorMap[item.path];
+                      if (targetId && item.path !== sec.homePath) {
+                        setTimeout(() => {
+                          const nextEl = document.getElementById(targetId);
+                          if (nextEl) nextEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }, 120);
+                      }
+                    }
+                  },
                 },
                 [icon(item.icon, 18), item.label]
               ),
@@ -332,9 +382,10 @@ export function renderNavbar(config, currentPath, activeSection) {
           el("span", {
             className: "yt-nav-icon",
             "aria-hidden": "true",
-            html: `<svg width="22" height="16" viewBox="0 0 24 17" fill="none"><rect width="24" height="17" rx="4.5" fill="#FF0000"/><path d="M9.6 4.8L16.1 8.5L9.6 12.2V4.8Z" fill="#FFFFFF"/></svg>`,
+            html: `<svg width="20" height="15" viewBox="0 0 24 17" fill="none"><rect width="24" height="17" rx="4.5" fill="#FF0000"/><path d="M9.6 4.8L16.1 8.5L9.6 12.2V4.8Z" fill="#FFFFFF"/></svg>`,
           }),
-          el("span", { text: ytPromo.navButtonLabel || "YouTube Tutorials" }),
+          el("span", { className: "yt-label-full", text: ytPromo.navButtonLabel || "YouTube Tutorials" }),
+          el("span", { className: "yt-label-short", text: ytPromo.navShortLabel || "YouTube" }),
         ]
       );
 

@@ -21,12 +21,13 @@ export default {
     favicon: "assets/tenants/chinmaya-vidyalaya/favicon.svg",
     ogImage: "assets/tenants/chinmaya-vidyalaya/og-image.svg",
     bgImage: "assets/tenants/chinmaya-vidyalaya/bg-light-orange.jpg",
-    heroVisual: "assets/tenants/chinmaya-vidyalaya/swamiji-banner.png",
-    heroVisualAura: "assets/tenants/chinmaya-vidyalaya/swamiji-aura.svg",
-    heroVisualStyle: "seamless",
-    heroVisualAlt: "Pujya Gurudev Swami Chinmayananda",
-    heroVisualCaption: "Pujya Gurudev Swami Chinmayananda",
-    heroVisualSubcaption: "Founder, Chinmaya Mission",
+    heroVisual: "assets/tenants/chinmaya-vidyalaya/hero-backdrop.jpg",
+    heroVisualMobile: "assets/tenants/chinmaya-vidyalaya/hero-backdrop-mobile.jpg",
+    heroVisualAura: "",
+    heroVisualStyle: "backdrop",
+    heroVisualAlt: "Chinmaya Vidyalaya students and educators creating with Adobe Express",
+    heroVisualCaption: "",
+    heroVisualSubcaption: "",
     regionName: "Chinmaya Vidyalaya",
     regionBadgeMeta: "EDUCATION PORTAL",
     footerText: "Chinmaya Vidyalaya in collaboration with Adobe Express for Education.",
@@ -174,6 +175,11 @@ export default {
     description:
       "We are currently setting up the official Chinmaya Vidyalaya X Adobe Express for Education portal for students and educators.",
     statusText: "Coming Soon • Stay Tuned",
+  },
+
+  credentials: {
+    ...sample.credentials,
+    enabled: false,
   },
 
   youtubePromo: {
